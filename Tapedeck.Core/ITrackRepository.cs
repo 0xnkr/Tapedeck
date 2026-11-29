@@ -86,8 +86,15 @@ public interface ITrackRepository
     /// <returns>The tracks whose history changed.</returns>
     Task<IReadOnlyList<long>> SetListeningHistoryAsync(IReadOnlyDictionary<long, ListeningHistory> byTrack);
 
-    /// <summary>Records that the tags in the file now match the displayed values.</summary>
-    Task MarkTagsWrittenAsync(long id);
+    /// <summary>
+    /// Records that the tags in the file now match the displayed values as they were at <paramref name="asOf"/>
+    /// (from <see cref="ClockAsync"/>, taken before reading them); <c>null</c> means now. A change saved while the file
+    /// was being written is newer than that and keeps the tags outdated.
+    /// </summary>
+    Task MarkTagsWrittenAsync(long id, string? asOf = null);
+
+    /// <summary>The database clock, in the form <c>edited_at</c> and <c>tags_written_at</c> use.</summary>
+    Task<string> ClockAsync();
 
     /// <summary>Integrated loudness of the track's file in LUFS; <c>null</c> when not measured yet.</summary>
     Task<double?> GetLoudnessAsync(long id);

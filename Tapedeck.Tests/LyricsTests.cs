@@ -197,6 +197,23 @@ public sealed class LyricsTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Lyrics_saved_while_the_tags_are_written_keep_them_outdated()
+    {
+        var id = await this.AddDownloadedAsync(241);
+        // the tag writer reads the values here ...
+        var asOf = await this.repo.ClockAsync();
+        // the timestamps have milliseconds; in the same one, the change would not count as newer
+        await Task.Delay(5);
+        // ... LRCLIB answers in the background while the file is written ...
+        await this.repo.SaveLrclibLyricsAsync(id, new LrclibLyrics("Plain", "[00:01.00] Timed", false));
+        await Task.Delay(5);
+        // ... and the writer finishes without them
+        await this.repo.MarkTagsWrittenAsync(id, asOf);
+
+        Assert.True((await this.repo.GetDisplayAsync(id))!.TagsStale);
+    }
+
+    [Fact]
     public async Task Tracks_without_lyrics_are_asked_again_after_better_names_from_musicbrainz()
     {
         var id = await this.AddDownloadedAsync(241);

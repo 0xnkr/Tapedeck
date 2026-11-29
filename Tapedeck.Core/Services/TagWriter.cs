@@ -30,6 +30,9 @@ public sealed class TagWriter(ITrackRepository repository, AppPaths paths, Setti
 
     public async Task WriteTagsAsync(long trackId)
     {
+        // what is saved while the file is written (lyrics, a MusicBrainz match from the background) is newer than this
+        // and keeps the tags outdated; stamping the end instead would mark it as written although the file lacks it
+        var asOf = await repository.ClockAsync();
         var data = await TrackTagData.LoadAsync(repository, trackId);
         var track = data.Track;
         var filePath = paths.ToLibraryPath(track.FilePath!);
@@ -120,7 +123,7 @@ public sealed class TagWriter(ITrackRepository repository, AppPaths paths, Setti
                 LrcSidecar.DeleteOwn(filePath);
             }
         });
-        await repository.MarkTagsWrittenAsync(trackId);
+        await repository.MarkTagsWrittenAsync(trackId, asOf);
         this.log.LogInformation("Wrote tags to {File} ({Artist} - {Title}, album {Album}, loudness {Lufs} LUFS, lyrics {Lyrics})",
             track.FilePath, track.Artist, track.Title, track.Album, loudness?.ToString("0.0", CultureInfo.InvariantCulture) ?? "unknown",
             lyricsText is null ? "none" : data.LyricsSynced ? "timed" : "plain");
