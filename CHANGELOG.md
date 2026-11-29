@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0-beta.2] - 2026-11-29
+
 ### Fixed
 
 - Lyrics that arrived while a track's tags were being written, on the phone right after a download, never reached the file, and "Write tags" did not offer the track again. They now keep the track outdated. Tracks this already happened to show up under "Write tags (N)" after the update; writing their tags puts the lyrics into the file and next to it as `.lrc`, where phone players find them.
