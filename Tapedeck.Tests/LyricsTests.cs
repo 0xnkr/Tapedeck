@@ -214,6 +214,36 @@ public sealed class LyricsTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Migration_marks_tracks_whose_lyrics_came_while_the_tags_were_written_outdated()
+    {
+        // the state before migration 016: three tagged tracks with lyrics from LRCLIB
+        var missed = await this.AddDownloadedAsync(241);
+        var older = await this.AddDownloadedAsync(241, videoId: "aaaaaaaaaaa");
+        var own = await this.AddDownloadedAsync(241, videoId: "bbbbbbbbbbb");
+        foreach (var id in new[] { missed, older, own })
+            await this.repo.SaveLrclibLyricsAsync(id, new LrclibLyrics("Plain", "[00:01.00] Timed", false));
+        await this.repo.SetUserLyricsAsync(own, "My own words");
+        await using (var connection = await this.factory.OpenAsync())
+        {
+            // missed: the lyrics came 10 s before the old stamp at the end of writing; older: a day before
+            await connection.ExecuteAsync(
+                """
+                UPDATE tracks SET edited_at = '2026-11-27T00:23:00.000Z', tags_written_at = '2026-11-27T00:23:10.000Z',
+                                  lyrics_checked_at = CASE id WHEN @older THEN '2026-11-26T00:23:00.000Z' ELSE '2026-11-27T00:23:00.000Z' END;
+                """,
+                new { older });
+            Assert.False((await this.repo.GetDisplayAsync(missed))!.TagsStale);
+
+            var sql = File.ReadAllText(Path.Combine(SourceDir(), "Tapedeck.Data", "Migrations", "016_lyrics_missed_by_tags.sql"));
+            await connection.ExecuteAsync(sql);
+        }
+
+        Assert.True((await this.repo.GetDisplayAsync(missed))!.TagsStale);
+        Assert.False((await this.repo.GetDisplayAsync(older))!.TagsStale);
+        Assert.False((await this.repo.GetDisplayAsync(own))!.TagsStale);
+    }
+
+    [Fact]
     public async Task Tracks_without_lyrics_are_asked_again_after_better_names_from_musicbrainz()
     {
         var id = await this.AddDownloadedAsync(241);
@@ -235,14 +265,17 @@ public sealed class LyricsTests : IAsyncLifetime
             new { id });
     }
 
-    private async Task<long> AddDownloadedAsync(int duration, string channel = "Tommy Boy")
+    private async Task<long> AddDownloadedAsync(int duration, string channel = "Tommy Boy", string videoId = "fPO76Jlnz6c")
     {
-        var id = await this.repo.AddAsync("fPO76Jlnz6c", "https://www.youtube.com/watch?v=fPO76Jlnz6c");
-        await this.repo.UpdateYtMetadataAsync(id, new YtMetadata("fPO76Jlnz6c", "Coolio - Gangsta's Paradise (feat. L.V.)", channel,
+        var id = await this.repo.AddAsync(videoId, $"https://www.youtube.com/watch?v={videoId}");
+        await this.repo.UpdateYtMetadataAsync(id, new YtMetadata(videoId, "Coolio - Gangsta's Paradise (feat. L.V.)", channel,
             "20091025", duration, null, null, null, null, "Coolio", "Gangsta's Paradise (feat. L.V.)", [], "{}"));
         await this.repo.UpdateDownloadStateAsync(id, DownloadStatus.Done, "song.opus", "opus");
         return id;
     }
+
+    private static string SourceDir([System.Runtime.CompilerServices.CallerFilePath] string testFile = "") =>
+        Path.Combine(Path.GetDirectoryName(testFile)!, "..");
 
     private sealed class FakeSource(LrclibRecord? exact, IReadOnlyList<LrclibRecord> found) : ILyricsSource
     {
