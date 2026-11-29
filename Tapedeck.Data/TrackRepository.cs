@@ -306,10 +306,16 @@ public sealed class TrackRepository(SqliteConnectionFactory connectionFactory) :
         return changed;
     }
 
-    public async Task MarkTagsWrittenAsync(long id)
+    public async Task MarkTagsWrittenAsync(long id, string? asOf = null)
     {
         await using var connection = await connectionFactory.OpenAsync();
-        await connection.ExecuteAsync($"UPDATE tracks SET tags_written_at = {NOW} WHERE id = @id;", new { id });
+        await connection.ExecuteAsync($"UPDATE tracks SET tags_written_at = COALESCE(@asOf, {NOW}) WHERE id = @id;", new { id, asOf });
+    }
+
+    public async Task<string> ClockAsync()
+    {
+        await using var connection = await connectionFactory.OpenAsync();
+        return await connection.ExecuteScalarAsync<string>($"SELECT {NOW};") ?? string.Empty;
     }
 
     public async Task<IReadOnlyList<long>> MarkGainTagsOutdatedAsync()
