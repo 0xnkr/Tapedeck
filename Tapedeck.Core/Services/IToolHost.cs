@@ -15,6 +15,9 @@ public interface IToolHost
     /// <summary>Gets the tools ready once: downloads or unpacks what is missing, leaves the rest alone.</summary>
     Task SetupAsync();
 
+    /// <summary>Gets the tools again that are missing or do not start.</summary>
+    Task RepairAsync() => this.SetupAsync();
+
     /// <summary>
     /// yt-dlp with output and errors redirected and the JS runtime already passed; the caller adds its arguments.
     /// </summary>
