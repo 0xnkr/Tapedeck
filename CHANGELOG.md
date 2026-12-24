@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0-beta.3] - 2026-12-25
+
 ### Added
 
 - **Discover: a stack of songs you might like.** The new page deals 50 cards that fit your library, mostly safe bets (missing songs of albums you have several songs of) and songs close to your taste, with a few daring finds at the very end. Or type an artist or song, like "OneRepublic", for more songs by them and similar music, and limit a stack to years or a genre, like rock from 2010 to 2013. Swipe or use the arrow keys: right downloads the song, left never recommends it again, down leaves it for later, Ctrl+Z brings the last card back. Each card says why it is there and plays its song on its own (can be turned off); the songs of the next cards are fetched ahead. The stack follows your decisions. Whole artists can be hidden, and everything sorted out can be brought back. Recommendations come from ListenBrainz and MusicBrainz, no account needed: only the MusicBrainz IDs of your songs are sent, and nothing before you deal the first stack. What you type goes to YouTube Music, as do the videos a filtered stack starts from. Genres come from your library and, with a Last.fm Pro key, from Last.fm.
