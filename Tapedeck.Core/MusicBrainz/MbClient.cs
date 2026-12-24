@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using System.Net;
 using System.Net.Http.Headers;
+using Tapedeck.Core.Discovery;
 
 namespace Tapedeck.Core.MusicBrainz;
 
@@ -42,6 +43,13 @@ public sealed class MbClient(HttpClient http, ILogger<MbClient>? logger = null)
     {
         var json = await this.GetAsync($"{entity}/{Uri.EscapeDataString(id)}?fmt=json&inc=genres", ct);
         return json is null ? [] : MbJson.ParseGenres(json, MAX_GENRES);
+    }
+
+    /// <summary>The songs of a release in album order.</summary>
+    public async Task<IReadOnlyList<DiscoverSong>> GetReleaseSongsAsync(string releaseId, CancellationToken ct = default)
+    {
+        var json = await this.GetAsync($"release/{Uri.EscapeDataString(releaseId)}?fmt=json&inc=recordings+artist-credits", ct);
+        return json is null ? [] : MbJson.ParseReleaseSongs(json);
     }
 
     /// <returns>The response body, or <c>null</c> for 404.</returns>

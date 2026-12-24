@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using Tapedeck.Core.Discovery;
 
 namespace Tapedeck.Core.MusicBrainz;
 
@@ -13,6 +14,35 @@ public static class MbJson
         if (!document.RootElement.TryGetProperty("recordings", out var recordings))
             return [];
         return recordings.EnumerateArray().Select(ParseRecording).ToList();
+    }
+
+    /// <summary>The songs of a <c>/ws/2/release/{id}?inc=recordings+artist-credits</c> response; videos are left out.</summary>
+    public static IReadOnlyList<DiscoverSong> ParseReleaseSongs(string json)
+    {
+        using var document = JsonDocument.Parse(json);
+        var root = document.RootElement;
+        if (!root.TryGetProperty("media", out var media))
+            return [];
+        var (release, album) = (Text(root, "id"), Text(root, "title"));
+        var songs = new List<DiscoverSong>();
+        foreach (var medium in media.EnumerateArray())
+        {
+            if (!medium.TryGetProperty("tracks", out var tracks))
+                continue;
+            foreach (var track in tracks.EnumerateArray())
+            {
+                if (!track.TryGetProperty("recording", out var recording)
+                    || (recording.TryGetProperty("video", out var video) && video.ValueKind == JsonValueKind.True)
+                    || Text(recording, "id") is not { Length: > 0 } id || Text(recording, "title") is not { Length: > 0 } title)
+                    continue;
+                var artist = recording.TryGetProperty("artist-credit", out var credits)
+                    ? string.Concat(credits.EnumerateArray().Select(c => Text(c, "name") + Text(c, "joinphrase")))
+                    : string.Empty;
+                if (artist.Length > 0)
+                    songs.Add(new DiscoverSong(id, artist, title, album, release, LengthMs: Int(track, "length") ?? Int(recording, "length")));
+            }
+        }
+        return songs;
     }
 
     /// <summary>
