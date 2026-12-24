@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Discover: a stack of songs you might like.** The new page deals 50 cards that fit your library, mostly safe bets (missing songs of albums you have several songs of) and songs close to your taste, with a few daring finds at the very end. Or type an artist or song, like "OneRepublic", for more songs by them and similar music, and limit a stack to years or a genre, like rock from 2010 to 2013. Swipe or use the arrow keys: right downloads the song, left never recommends it again, down leaves it for later, Ctrl+Z brings the last card back. Each card says why it is there and plays its song on its own (can be turned off); the songs of the next cards are fetched ahead. The stack follows your decisions. Whole artists can be hidden, and everything sorted out can be brought back. Recommendations come from ListenBrainz and MusicBrainz, no account needed: only the MusicBrainz IDs of your songs are sent, and nothing before you deal the first stack. What you type goes to YouTube Music, as do the videos a filtered stack starts from. Genres come from your library and, with a Last.fm Pro key, from Last.fm.
+
+### Changed
+
+- YouTube refuses about one download in four at random. Tapedeck now tries such a download up to two more times before it counts as failed.
+- "Try failed ones again (N)" in the library and in the queue of the Discover page repeats all failed downloads at once.
+
+### Fixed
+
+- Last.fm now answers genre requests only for accounts with a paid Pro subscription. Tapedeck took that for a hiccup, asked again after every change and kept showing "Last.fm could not answer for 3 tracks". It now stops, and the settings say why. After other failures it waits for the next start or "Fetch genres" as well.
+- FFmpeg did not start on Macs with Apple silicon unless Rosetta 2 was installed, so nothing could be downloaded and the settings showed it as not installed. Tapedeck now gets a native build and replaces the old one. An FFmpeg from Homebrew is used while Tapedeck's own is missing, and "Install missing tools" in the settings downloads tools again that are missing or do not start.
+- The YouTube search for Spotify songs could take a cover by someone else, because its description names the original artist as composer. Only the performing artists count now.
+
 ## [1.6.0-beta.2] - 2026-11-29
 
 ### Fixed
