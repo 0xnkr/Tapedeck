@@ -3,7 +3,7 @@
 Tapedeck is licensed under the [MIT License](LICENSE). The published `Tapedeck.exe` and the Android APK bundle the open source components below; the APK also ships the programs listed under [Android app](#android-app). Their copyright notices and license texts follow.
 
 > [!NOTE]
-> **yt-dlp**, **FFmpeg** and **Deno** are not part of Tapedeck. Tapedeck downloads them on first use, and they keep their own licenses: [yt-dlp](https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE) (Unlicense), [FFmpeg](https://ffmpeg.org/legal.html) (LGPL / GPL; the Windows build is GPL v3) and [Deno](https://github.com/denoland/deno/blob/main/LICENSE.md) (MIT).
+> **yt-dlp**, **FFmpeg** and **Deno** are not part of Tapedeck. Tapedeck downloads them on first use, and they keep their own licenses: [yt-dlp](https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE) (Unlicense), [FFmpeg](https://ffmpeg.org/legal.html) (LGPL / GPL; the Windows build is GPL v3; Macs with Apple silicon get the build of [ffmpeg-static](https://github.com/eugeneware/ffmpeg-static)) and [Deno](https://github.com/denoland/deno/blob/main/LICENSE.md) (MIT).
 
 ## Components
 
