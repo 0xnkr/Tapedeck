@@ -52,8 +52,8 @@
                 <!-- Toolbar: search, filter chips, bulk actions. The actions stay on the right,
                      the chips wrap into a second line when the window is narrow, so nothing overlaps -->
                 <DockPanel DockPanel.Dock="Top" Margin="4,4,4,8">
-                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="{StaticResource Space.1}"
-                                VerticalAlignment="Top" Margin="8,0,0,0">
+                    <!-- wraps, so many actions at once leave room for the filters -->
+                    <WrapPanel DockPanel.Dock="Right" ItemSpacing="{StaticResource Space.1}" VerticalAlignment="Top" Margin="8,0,0,0" LineSpacing="{StaticResource Space.1}" ItemsAlignment="End" MaxWidth="480">
                         <Button Classes="danger"
                                 Content="{Binding RemoveSelectedText}"
                                 ToolTip.Tip="{x:Static res:Strings.Library_RemoveSelectedHint}"
@@ -96,6 +96,11 @@
                                 Command="{Binding WriteAllTagsCommand}"
                                 IsVisible="{Binding HasStaleTags}" />
                         <Button Classes="text"
+                                Content="{Binding RetryFailedText}"
+                                controls:ButtonAssist.Icon="{StaticResource Icon.Refresh}"
+                                Command="{Binding RetryFailedCommand}"
+                                IsVisible="{Binding HasFailed}" />
+                        <Button Classes="text"
                                 Content="{x:Static res:Strings.Library_DownloadMissing}"
                                 controls:ButtonAssist.Icon="{StaticResource Icon.Refresh}"
                                 Command="{Binding DownloadMissingCommand}"
@@ -110,7 +115,7 @@
                                 controls:ButtonAssist.Icon="{StaticResource Icon.Stop}"
                                 Command="{Binding CancelDownloadsCommand}"
                                 IsVisible="{Binding IsDownloading}" />
-                    </StackPanel>
+                    </WrapPanel>
                     <DockPanel>
                         <TextBox DockPanel.Dock="Left"
                                  Classes="search"
