@@ -20,7 +20,9 @@ public interface ILastFmTags
 /// <param name="InvalidKey">Last.fm refused the key; the run stopped.</param>
 /// <param name="Tagged">The tracks whose file tags are outdated now (new genres or new artist tags), to refresh their rows.</param>
 /// <param name="ArtistsAsked">Artists Last.fm was asked for their tags only, without a track waiting for genres.</param>
-public sealed record LastFmSummary(int Asked, int WithGenres, int Failed, bool InvalidKey, IReadOnlyList<long> Tagged, int ArtistsAsked = 0);
+/// <param name="ProRequired">Last.fm wants a paid subscription for the key's account; the run stopped.</param>
+public sealed record LastFmSummary(int Asked, int WithGenres, int Failed, bool InvalidKey, IReadOnlyList<long> Tagged, int ArtistsAsked = 0,
+    bool ProRequired = false);
 
 /// <summary>
 /// Genres for tracks MusicBrainz has none for, from the tags Last.fm's listeners gave the artist. Artist tags are
@@ -101,6 +103,11 @@ public sealed class LastFmGenreService(ITrackRepository tracks, ILastFmTags last
                 this.log.LogWarning("Last.fm refused the API key: {Error}", ex.Message);
                 return Summary(invalidKey: true);
             }
+            catch (LastFmException ex) when (ex.Code == LastFmException.PRO_REQUIRED)
+            {
+                this.log.LogWarning("Last.fm answers only for Pro accounts: {Error}", ex.Message);
+                return Summary(invalidKey: false) with { ProRequired = true };
+            }
             catch (Exception ex) when (ex is LastFmException or HttpRequestException or InvalidDataException)
             {
                 failed++;
@@ -129,6 +136,11 @@ public sealed class LastFmGenreService(ITrackRepository tracks, ILastFmTags last
             {
                 this.log.LogWarning("Last.fm refused the API key: {Error}", ex.Message);
                 return Summary(invalidKey: true);
+            }
+            catch (LastFmException ex) when (ex.Code == LastFmException.PRO_REQUIRED)
+            {
+                this.log.LogWarning("Last.fm answers only for Pro accounts: {Error}", ex.Message);
+                return Summary(invalidKey: false) with { ProRequired = true };
             }
             catch (Exception ex) when (ex is LastFmException or HttpRequestException or InvalidDataException)
             {

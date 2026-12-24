@@ -145,6 +145,22 @@ public sealed class LastFmTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task A_key_without_Pro_stops_after_one_request()
+    {
+        await this.AddAsync("aaaaaaaaaaa", "Coolio", "Gangsta's Paradise");
+        await this.AddAsync("bbbbbbbbbbb", "Muse", "Madness");
+        var lastFm = new FakeLastFm { Error = new LastFmException(LastFmException.PRO_REQUIRED, "Pro Required") };
+        var service = new LastFmGenreService(this.repo, lastFm);
+
+        var summary = await service.FetchAsync("free");
+
+        Assert.True(summary.ProRequired);
+        Assert.Equal(0, summary.Failed);
+        Assert.Single(lastFm.Asked);
+        Assert.Equal(2, await service.CountPendingAsync());
+    }
+
+    [Fact]
     public async Task Migration_marks_tagged_files_with_genres_outdated()
     {
         // the state before migration 010: files tagged with their fine genres
