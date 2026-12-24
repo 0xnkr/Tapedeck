@@ -136,6 +136,8 @@ public partial class SettingsViewModel : ViewModelBase
         {
             if (e.PropertyName == nameof(LastFmQueue.IsRunning) && !lastFm.IsRunning)
                 _ = this.CountLastFmPendingAsync();
+            if (e.PropertyName == nameof(LastFmQueue.IsProRequired))
+                this.OnPropertyChanged(nameof(this.IsLastFmProRequired));
         };
         this.ParallelDownloads = Math.Clamp(settings.ParallelDownloads ?? AppSettings.DEFAULT_PARALLEL_DOWNLOADS, 1, AppSettings.MAX_PARALLEL_DOWNLOADS);
         this.TargetPlayer = TargetPlayerCode.Parse(settings.TargetPlayer);
@@ -211,6 +213,10 @@ public partial class SettingsViewModel : ViewModelBase
     [NotifyCanExecuteChangedFor(nameof(UpdateYtDlpCommand))]
     public partial string? YtDlpVersion { get; private set; }
 
+    /// <summary>A tool is missing or does not start.</summary>
+    [ObservableProperty]
+    public partial bool NeedsTools { get; private set; }
+
     [ObservableProperty]
     public partial string? FFmpegVersion { get; private set; }
 
@@ -223,6 +229,8 @@ public partial class SettingsViewModel : ViewModelBase
     /// <summary>The user's own Last.fm API key; empty turns Last.fm off.</summary>
     [ObservableProperty]
     public partial string LastFmApiKey { get; set; } = string.Empty;
+
+    public bool IsLastFmProRequired => this.lastFm.IsProRequired;
 
     /// <summary>Tracks without genres that Last.fm was not asked for yet.</summary>
     [ObservableProperty]
@@ -248,6 +256,7 @@ public partial class SettingsViewModel : ViewModelBase
         this.YtDlpVersion = versions.YtDlp;
         this.FFmpegVersion = versions.FFmpeg;
         this.JsRuntimeVersion = versions.JsRuntime;
+        this.NeedsTools = versions.YtDlp is null || versions.FFmpeg is null || versions.JsRuntime is null;
         await this.CountLastFmPendingAsync();
         await this.CountLyricsPendingAsync();
         await this.apple.UpdateCountsAsync();
@@ -294,12 +303,13 @@ public partial class SettingsViewModel : ViewModelBase
     {
         var key = value.Trim();
         this.store.Update(s => s with { LastFmApiKey = key.Length > 0 ? key : null });
+        this.lastFm.Resume();
         this.FetchLastFmCommand.NotifyCanExecuteChanged();
     }
 
     /// <summary>Asks Last.fm for the genres of all tracks that have none yet.</summary>
     [RelayCommand(CanExecute = nameof(CanFetchLastFm))]
-    private void FetchLastFm() => this.lastFm.EnqueueMissing();
+    private void FetchLastFm() => this.lastFm.EnqueueNow();
 
     [RelayCommand]
     private Task OpenLastFmKeyPageAsync() => this.platform.OpenUrlAsync(LASTFM_KEY_URL);
@@ -602,6 +612,27 @@ public partial class SettingsViewModel : ViewModelBase
         }
     }
 
+    /// <summary>Downloads the tools that are missing or do not start.</summary>
+    [RelayCommand(CanExecute = nameof(IsIdle))]
+    private async Task InstallToolsAsync()
+    {
+        this.Notice = null;
+        try
+        {
+            using (this.activity.Begin(OperatingSystem.IsAndroid() ? Strings.Activity_PreparingTools : Strings.Activity_InstallingTools))
+                await Task.Run(this.tools.RepairAsync);
+            await this.LoadAsync();
+            if (this.NeedsTools)
+                this.Notice = Strings.Notice_ToolsDoNotStart;
+            else
+                this.activity.Confirm(Strings.Confirm_ToolsInstalled);
+        }
+        catch (Exception ex)
+        {
+            this.Notice = string.Format(Strings.Notice_ToolsFailed, ex.Message);
+        }
+    }
+
     private bool IsIdle() => !this.activity.IsBusy;
 
     private bool CanUpdateYtDlp() => this.YtDlpVersion is not null && this.IsIdle();
@@ -612,6 +643,7 @@ public partial class SettingsViewModel : ViewModelBase
             return;
         this.ChangeLibraryCommand.NotifyCanExecuteChanged();
         this.UpdateYtDlpCommand.NotifyCanExecuteChanged();
+        this.InstallToolsCommand.NotifyCanExecuteChanged();
     }
 
     private static LanguageChoice FromCode(string? code) => code switch

@@ -403,6 +403,14 @@
                                 </StackPanel>
                             </Border>
 
+                            <Button Classes="primary"
+                                    HorizontalAlignment="Left"
+                                    Content="{x:Static res:Strings.Tools_Install}"
+                                    ToolTip.Tip="{x:Static res:Strings.Tools_InstallHint}"
+                                    controls:ButtonAssist.Icon="{StaticResource Icon.Download}"
+                                    Command="{Binding InstallToolsCommand}"
+                                    IsVisible="{Binding NeedsTools}" />
+
                             <!-- MusicBrainz: a web service, not a bundled tool -->
                             <Border Classes="row">
                                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
@@ -426,6 +434,8 @@
                                         <StackPanel Spacing="2" VerticalAlignment="Center">
                                             <TextBlock Classes="body-strong" Text="Last.fm" />
                                             <TextBlock Classes="setting-hint" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_LastFmHint}" />
+                                            <TextBlock Classes="setting-hint" TextWrapping="Wrap" Text="{x:Static res:Strings.Settings_LastFmProRequired}"
+                                                       Foreground="{DynamicResource Brush.Accent}" IsVisible="{Binding IsLastFmProRequired}" />
                                         </StackPanel>
                                         <Button Grid.Column="1"
                                                 Classes="link"
