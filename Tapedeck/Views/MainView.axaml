@@ -36,6 +36,13 @@
                                  IsChecked="{Binding CurrentPage, Mode=OneWay, Converter={x:Static converters:EqualsConverter.INSTANCE}, ConverterParameter={x:Static vm:AppPage.Playlists}}"
                                  Command="{Binding ShowPageCommand}"
                                  CommandParameter="{x:Static vm:AppPage.Playlists}" />
+                    <RadioButton Theme="{StaticResource NavigationRailItem}"
+                                 GroupName="Navigation"
+                                 Content="{x:Static res:Strings.Nav_Discover}"
+                                 controls:ButtonAssist.Icon="{StaticResource Icon.Discover}"
+                                 IsChecked="{Binding CurrentPage, Mode=OneWay, Converter={x:Static converters:EqualsConverter.INSTANCE}, ConverterParameter={x:Static vm:AppPage.Discover}}"
+                                 Command="{Binding ShowPageCommand}"
+                                 CommandParameter="{x:Static vm:AppPage.Discover}" />
                 </StackPanel>
             </DockPanel>
 

@@ -6,13 +6,16 @@ using Tapedeck.Core;
 using Tapedeck.Core.Apple;
 using Tapedeck.Core.Audio;
 using Tapedeck.Core.Csv;
+using Tapedeck.Core.Discovery;
 using Tapedeck.Core.LastFm;
+using Tapedeck.Core.ListenBrainz;
 using Tapedeck.Core.Lyrics;
 using Tapedeck.Core.MusicBrainz;
 using Tapedeck.Core.Playlists;
 using Tapedeck.Core.Services;
 using Tapedeck.Core.Settings;
 using Tapedeck.Core.Spotify;
+using Tapedeck.Core.YouTubeMusic;
 using Tapedeck.Core.Updates;
 using Tapedeck.Data;
 using Tapedeck.Services;
@@ -76,6 +79,14 @@ public static class AppServices
         services.AddSingleton<SpotifyPlaylistClient>();
         services.AddSingleton<SpotifyTasteService>();
         services.AddSingleton<UpdateChecker>();
+        services.AddSingleton<IDiscoverRepository, DiscoverRepository>();
+        services.AddSingleton<ListenBrainzClient>();
+        services.AddSingleton<DiscoverCollector>();
+        services.AddSingleton<YtMusicClient>();
+        services.AddSingleton<DiscoverRadios>();
+        services.AddSingleton<DiscoverStarter>();
+        services.AddSingleton<DiscoverFilterFinder>();
+        services.AddSingleton<DiscoverFinder>();
         services.AddSingleton<IAppleExportRepository, AppleExportRepository>();
         services.AddSingleton<IAacEncoder, AacEncoder>();
         services.AddSingleton<AppleExporter>();
@@ -99,6 +110,9 @@ public static class AppServices
 
         services.AddSingleton<LibraryViewModel>();
         services.AddSingleton<PlaylistsViewModel>();
+        services.AddSingleton<DiscoverDownloads>();
+        services.AddSingleton<DiscoverPreviews>();
+        services.AddSingleton<DiscoverViewModel>();
         // resolved on use: the playlist page needs the library and the playlists view models
         services.AddSingleton<PlaylistDetailFactory>(sp =>
             id => ActivatorUtilities.CreateInstance<PlaylistDetailViewModel>(sp, id));

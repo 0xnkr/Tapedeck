@@ -11,6 +11,7 @@ public enum AppPage
 {
     Library,
     Playlists,
+    Discover,
     Settings,
 }
 
@@ -19,8 +20,9 @@ public partial class MainViewModel : ViewModelBase
 {
     public MainViewModel(LibraryViewModel library, PlaylistsViewModel playlists, SettingsViewModel settings,
         NavigationService navigation, ActivityService activity, DialogService dialogs, PlayerService player,
-        SpotifyImportViewModel spotifyImport)
+        SpotifyImportViewModel spotifyImport, DiscoverViewModel discover)
     {
+        this.Discover = discover;
         this.SpotifyImport = spotifyImport;
         this.Player = player;
         this.Playlists = playlists;
@@ -53,6 +55,8 @@ public partial class MainViewModel : ViewModelBase
     public LibraryViewModel Library { get; }
 
     public PlaylistsViewModel Playlists { get; }
+
+    public DiscoverViewModel Discover { get; }
 
     public SettingsViewModel Settings { get; }
 
@@ -88,6 +92,7 @@ public partial class MainViewModel : ViewModelBase
         {
             AppPage.Library => this.Library,
             AppPage.Playlists => this.Playlists,
+            AppPage.Discover => this.Discover,
             _ => this.Settings,
         });
         if (page == AppPage.Settings)
