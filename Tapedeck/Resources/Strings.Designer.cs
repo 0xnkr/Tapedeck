@@ -1408,6 +1408,15 @@ namespace Tapedeck.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Try failed ones again ({0}).
+        /// </summary>
+        public static string Library_RetryFailed {
+            get {
+                return ResourceManager.GetString("Library_RetryFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Download missing.
         /// </summary>
         public static string Library_DownloadMissing {
@@ -3685,6 +3694,51 @@ namespace Tapedeck.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Install missing tools.
+        /// </summary>
+        public static string Tools_Install {
+            get {
+                return ResourceManager.GetString("Tools_Install", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downloads the tools again that are missing or do not start..
+        /// </summary>
+        public static string Tools_InstallHint {
+            get {
+                return ResourceManager.GetString("Tools_InstallHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The tools could not be installed: {0}.
+        /// </summary>
+        public static string Notice_ToolsFailed {
+            get {
+                return ResourceManager.GetString("Notice_ToolsFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The tools were downloaded, but one still does not start. The log says which..
+        /// </summary>
+        public static string Notice_ToolsDoNotStart {
+            get {
+                return ResourceManager.GetString("Notice_ToolsDoNotStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tools installed.
+        /// </summary>
+        public static string Confirm_ToolsInstalled {
+            get {
+                return ResourceManager.GetString("Confirm_ToolsInstalled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Open log.
         /// </summary>
         public static string Tools_OpenLog {
@@ -4801,11 +4855,20 @@ namespace Tapedeck.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Genres for tracks MusicBrainz has none for, from the tags listeners gave the artist. Needs your own free API key; Last.fm gets the artist names..
+        ///   Looks up a localized string similar to Genres for tracks MusicBrainz has none for, from the tags listeners gave the artist. Needs your own API key from an account with Last.fm Pro (paid); Last.fm gets the artist names..
         /// </summary>
         public static string Settings_LastFmHint {
             get {
                 return ResourceManager.GetString("Settings_LastFmHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last.fm refuses this key: its account has no Pro subscription. Genres already fetched stay..
+        /// </summary>
+        public static string Settings_LastFmProRequired {
+            get {
+                return ResourceManager.GetString("Settings_LastFmProRequired", resourceCulture);
             }
         }
         
@@ -5624,6 +5687,726 @@ namespace Tapedeck.Resources {
         public static string Detail_ApplePending {
             get {
                 return ResourceManager.GetString("Detail_ApplePending", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Discover.
+        /// </summary>
+        public static string Nav_Discover {
+            get {
+                return ResourceManager.GetString("Nav_Discover", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Discover.
+        /// </summary>
+        public static string Discover_Title {
+            get {
+                return ResourceManager.GetString("Discover_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New songs for you.
+        /// </summary>
+        public static string Discover_Subtitle {
+            get {
+                return ResourceManager.GetString("Discover_Subtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Play automatically.
+        /// </summary>
+        public static string Discover_AutoPlay {
+            get {
+                return ResourceManager.GetString("Discover_AutoPlay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plays the song of every card from about the first chorus as soon as it is loaded.
+        /// </summary>
+        public static string Discover_AutoPlayHint {
+            get {
+                return ResourceManager.GetString("Discover_AutoPlayHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Find new music.
+        /// </summary>
+        public static string Discover_IntroTitle {
+            get {
+                return ResourceManager.GetString("Discover_IntroTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tapedeck deals you a stack of songs that fit your library: mostly close to your taste, a few daring ones at the very end. Swipe right to download a song, left to never see it again..
+        /// </summary>
+        public static string Discover_IntroText {
+            get {
+                return ResourceManager.GetString("Discover_IntroText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For this, Tapedeck asks ListenBrainz and MusicBrainz about your songs. It only sends their MusicBrainz IDs, no name or account. Excerpts come from YouTube..
+        /// </summary>
+        public static string Discover_IntroPrivacy {
+            get {
+                return ResourceManager.GetString("Discover_IntroPrivacy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deal the first stack.
+        /// </summary>
+        public static string Discover_Start {
+            get {
+                return ResourceManager.GetString("Discover_Start", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Putting your stack together. The first time takes about half a minute..
+        /// </summary>
+        public static string Discover_Loading {
+            get {
+                return ResourceManager.GetString("Discover_Loading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Putting together a stack around “{0}” ….
+        /// </summary>
+        public static string Discover_LoadingStart {
+            get {
+                return ResourceManager.GetString("Discover_LoadingStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start with an artist or song.
+        /// </summary>
+        public static string Discover_StartWith {
+            get {
+                return ResourceManager.GetString("Discover_StartWith", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to For example “OneRepublic”: deals more songs by them and similar music. What you type is sent to YouTube Music..
+        /// </summary>
+        public static string Discover_StartWithHint {
+            get {
+                return ResourceManager.GetString("Discover_StartWithHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deal.
+        /// </summary>
+        public static string Discover_StartFrom {
+            get {
+                return ResourceManager.GetString("Discover_StartFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Around {0}.
+        /// </summary>
+        public static string Discover_StartedFrom {
+            get {
+                return ResourceManager.GetString("Discover_StartedFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Whole library.
+        /// </summary>
+        public static string Discover_ClearStart {
+            get {
+                return ResourceManager.GetString("Discover_ClearStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deal a stack that fits your whole library again.
+        /// </summary>
+        public static string Discover_ClearStartHint {
+            get {
+                return ResourceManager.GetString("Discover_ClearStartHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing new found for “{0}”..
+        /// </summary>
+        public static string Discover_StartNotFound {
+            get {
+                return ResourceManager.GetString("Discover_StartNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Goes with {0}.
+        /// </summary>
+        public static string Discover_BecauseStart {
+            get {
+                return ResourceManager.GetString("Discover_BecauseStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to More of what you started with: {0}.
+        /// </summary>
+        public static string Discover_BecauseStartArtist {
+            get {
+                return ResourceManager.GetString("Discover_BecauseStartArtist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All genres.
+        /// </summary>
+        public static string Discover_AllGenres {
+            get {
+                return ResourceManager.GetString("Discover_AllGenres", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Genre.
+        /// </summary>
+        public static string Discover_Genre {
+            get {
+                return ResourceManager.GetString("Discover_Genre", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only songs by artists of this genre. Genres come from your library and, with a Last.fm Pro key, from Last.fm..
+        /// </summary>
+        public static string Discover_GenreHint {
+            get {
+                return ResourceManager.GetString("Discover_GenreHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to From.
+        /// </summary>
+        public static string Discover_FromYear {
+            get {
+                return ResourceManager.GetString("Discover_FromYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To.
+        /// </summary>
+        public static string Discover_ToYear {
+            get {
+                return ResourceManager.GetString("Discover_ToYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to From year.
+        /// </summary>
+        public static string Discover_FromYearName {
+            get {
+                return ResourceManager.GetString("Discover_FromYearName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To year.
+        /// </summary>
+        public static string Discover_ToYearName {
+            get {
+                return ResourceManager.GetString("Discover_ToYearName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Year of the album. Later editions and compilations count with their own year..
+        /// </summary>
+        public static string Discover_YearHint {
+            get {
+                return ResourceManager.GetString("Discover_YearHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please enter years with four digits, for example 2010..
+        /// </summary>
+        public static string Discover_YearInvalid {
+            get {
+                return ResourceManager.GetString("Discover_YearInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to from {0}.
+        /// </summary>
+        public static string Discover_YearsFrom {
+            get {
+                return ResourceManager.GetString("Discover_YearsFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to up to {0}.
+        /// </summary>
+        public static string Discover_YearsTo {
+            get {
+                return ResourceManager.GetString("Discover_YearsTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing new found for “{0}”. Try more years or another genre..
+        /// </summary>
+        public static string Discover_FilterNotFound {
+            get {
+                return ResourceManager.GetString("Discover_FilterNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tapedeck only knows the genres of artists in your library, so other genres may slip in..
+        /// </summary>
+        public static string Discover_GenreNoKey {
+            get {
+                return ResourceManager.GetString("Discover_GenreNoKey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Try failed ones again ({0}).
+        /// </summary>
+        public static string Discover_RetryFailed {
+            get {
+                return ResourceManager.GetString("Discover_RetryFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No stack could be put together: {0}.
+        /// </summary>
+        public static string Discover_LoadFailed {
+            get {
+                return ResourceManager.GetString("Discover_LoadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your decision could not be saved: {0}.
+        /// </summary>
+        public static string Discover_SaveFailed {
+            get {
+                return ResourceManager.GetString("Discover_SaveFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing to recommend yet. Match your songs with MusicBrainz first, then Tapedeck knows what to look for..
+        /// </summary>
+        public static string Discover_Empty {
+            get {
+                return ResourceManager.GetString("Discover_Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to That was the stack.
+        /// </summary>
+        public static string Discover_FinishedTitle {
+            get {
+                return ResourceManager.GetString("Discover_FinishedTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You took {0} of {1} songs..
+        /// </summary>
+        public static string Discover_FinishedText {
+            get {
+                return ResourceManager.GetString("Discover_FinishedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deal a new stack.
+        /// </summary>
+        public static string Discover_NewStack {
+            get {
+                return ResourceManager.GetString("Discover_NewStack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1}.
+        /// </summary>
+        public static string Discover_Position {
+            get {
+                return ResourceManager.GetString("Discover_Position", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Safe bet.
+        /// </summary>
+        public static string Discover_ZoneSafe {
+            get {
+                return ResourceManager.GetString("Discover_ZoneSafe", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close by.
+        /// </summary>
+        public static string Discover_ZoneNear {
+            get {
+                return ResourceManager.GetString("Discover_ZoneNear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New to you.
+        /// </summary>
+        public static string Discover_ZoneNew {
+            get {
+                return ResourceManager.GetString("Discover_ZoneNew", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Daring.
+        /// </summary>
+        public static string Discover_ZoneBold {
+            get {
+                return ResourceManager.GetString("Discover_ZoneBold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Because you have {0}.
+        /// </summary>
+        public static string Discover_Because {
+            get {
+                return ResourceManager.GetString("Discover_Because", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You already have {0} songs from this album.
+        /// </summary>
+        public static string Discover_BecauseAlbum {
+            get {
+                return ResourceManager.GetString("Discover_BecauseAlbum", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Similar to {0}, which fits your library.
+        /// </summary>
+        public static string Discover_BecauseVia {
+            get {
+                return ResourceManager.GetString("Discover_BecauseVia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I want it.
+        /// </summary>
+        public static string Discover_Want {
+            get {
+                return ResourceManager.GetString("Discover_Want", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download the song (right arrow).
+        /// </summary>
+        public static string Discover_WantHint {
+            get {
+                return ResourceManager.GetString("Discover_WantHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No thanks.
+        /// </summary>
+        public static string Discover_Never {
+            get {
+                return ResourceManager.GetString("Discover_Never", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Never recommend this song again (left arrow).
+        /// </summary>
+        public static string Discover_NeverHint {
+            get {
+                return ResourceManager.GetString("Discover_NeverHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Later.
+        /// </summary>
+        public static string Discover_Later {
+            get {
+                return ResourceManager.GetString("Discover_Later", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to May come back in two weeks (down arrow).
+        /// </summary>
+        public static string Discover_LaterHint {
+            get {
+                return ResourceManager.GetString("Discover_LaterHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Undo.
+        /// </summary>
+        public static string Discover_Undo {
+            get {
+                return ResourceManager.GetString("Discover_Undo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bring back the last card (Ctrl+Z).
+        /// </summary>
+        public static string Discover_UndoHint {
+            get {
+                return ResourceManager.GetString("Discover_UndoHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to “{0}” is already in your library and stays there..
+        /// </summary>
+        public static string Discover_UndoAdded {
+            get {
+                return ResourceManager.GetString("Discover_UndoAdded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Listen.
+        /// </summary>
+        public static string Discover_Listen {
+            get {
+                return ResourceManager.GetString("Discover_Listen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Play the song (space, or tap the card).
+        /// </summary>
+        public static string Discover_ListenHint {
+            get {
+                return ResourceManager.GetString("Discover_ListenHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pause (space, or tap the card).
+        /// </summary>
+        public static string Discover_PauseHint {
+            get {
+                return ResourceManager.GetString("Discover_PauseHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hide artist.
+        /// </summary>
+        public static string Discover_BlockArtist {
+            get {
+                return ResourceManager.GetString("Discover_BlockArtist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Never recommend anything by this artist again.
+        /// </summary>
+        public static string Discover_BlockArtistHint {
+            get {
+                return ResourceManager.GetString("Discover_BlockArtistHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Whole artist.
+        /// </summary>
+        public static string Discover_WholeArtist {
+            get {
+                return ResourceManager.GetString("Discover_WholeArtist", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Queue.
+        /// </summary>
+        public static string Discover_Queue {
+            get {
+                return ResourceManager.GetString("Discover_Queue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Songs you want show up here while Tapedeck finds and downloads them..
+        /// </summary>
+        public static string Discover_QueueEmpty {
+            get {
+                return ResourceManager.GetString("Discover_QueueEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sorted out.
+        /// </summary>
+        public static string Discover_Dismissed {
+            get {
+                return ResourceManager.GetString("Discover_Dismissed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Songs and artists you do not want show up here. You can bring them back at any time..
+        /// </summary>
+        public static string Discover_DismissedEmpty {
+            get {
+                return ResourceManager.GetString("Discover_DismissedEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bring back.
+        /// </summary>
+        public static string Discover_Restore {
+            get {
+                return ResourceManager.GetString("Discover_Restore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to May be recommended again.
+        /// </summary>
+        public static string Discover_RestoreHint {
+            get {
+                return ResourceManager.GetString("Discover_RestoreHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waiting.
+        /// </summary>
+        public static string Discover_StateQueued {
+            get {
+                return ResourceManager.GetString("Discover_StateQueued", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Searching on YouTube ….
+        /// </summary>
+        public static string Discover_StateSearching {
+            get {
+                return ResourceManager.GetString("Discover_StateSearching", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Is this the right one?.
+        /// </summary>
+        public static string Discover_StateUnsure {
+            get {
+                return ResourceManager.GetString("Discover_StateUnsure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not found on YouTube.
+        /// </summary>
+        public static string Discover_StateNotFound {
+            get {
+                return ResourceManager.GetString("Discover_StateNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Did not work.
+        /// </summary>
+        public static string Discover_StateFailed {
+            get {
+                return ResourceManager.GetString("Discover_StateFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In your library.
+        /// </summary>
+        public static string Discover_StateAdded {
+            get {
+                return ResourceManager.GetString("Discover_StateAdded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Take it.
+        /// </summary>
+        public static string Discover_Accept {
+            get {
+                return ResourceManager.GetString("Discover_Accept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download this video.
+        /// </summary>
+        public static string Discover_AcceptHint {
+            get {
+                return ResourceManager.GetString("Discover_AcceptHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Try again.
+        /// </summary>
+        public static string Discover_Retry {
+            get {
+                return ResourceManager.GetString("Discover_Retry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove from the queue.
+        /// </summary>
+        public static string Discover_Remove {
+            get {
+                return ResourceManager.GetString("Discover_Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to YouTube is asking for a break. Searches and excerpts continue in {0} minutes, you can keep swiping..
+        /// </summary>
+        public static string Discover_Throttled {
+            get {
+                return ResourceManager.GetString("Discover_Throttled", resourceCulture);
             }
         }
     }

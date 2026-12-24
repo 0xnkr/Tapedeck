@@ -492,6 +492,9 @@
   <data name="Library_CancelDownloads" xml:space="preserve">
     <value>Downloads abbrechen</value>
   </data>
+  <data name="Library_RetryFailed" xml:space="preserve">
+    <value>Fehlgeschlagene wiederholen ({0})</value>
+  </data>
   <data name="Library_DownloadMissing" xml:space="preserve">
     <value>Fehlende laden</value>
   </data>
@@ -1179,6 +1182,21 @@
   <data name="Settings_LevelPlaybackHint" xml:space="preserve">
     <value>Laute und leise Titel spielen in Tapedeck gleich laut, ab dem nächsten Titel. Die Dateien bekommen den Ausgleich unabhängig davon über „Tags schreiben“.</value>
   </data>
+  <data name="Tools_Install" xml:space="preserve">
+    <value>Fehlende Werkzeuge installieren</value>
+  </data>
+  <data name="Tools_InstallHint" xml:space="preserve">
+    <value>Lädt die Werkzeuge neu, die fehlen oder nicht starten.</value>
+  </data>
+  <data name="Notice_ToolsFailed" xml:space="preserve">
+    <value>Die Werkzeuge konnten nicht installiert werden: {0}</value>
+  </data>
+  <data name="Notice_ToolsDoNotStart" xml:space="preserve">
+    <value>Die Werkzeuge wurden geladen, aber eines startet weiterhin nicht. Welches, steht im Protokoll.</value>
+  </data>
+  <data name="Confirm_ToolsInstalled" xml:space="preserve">
+    <value>Werkzeuge installiert</value>
+  </data>
   <data name="Tools_OpenLog" xml:space="preserve">
     <value>Protokoll öffnen</value>
   </data>
@@ -1456,7 +1474,10 @@
     <value>Last.fm konnte für {0} Titel nicht antworten; sie werden beim nächsten Mal erneut gefragt.</value>
   </data>
   <data name="Settings_LastFmHint" xml:space="preserve">
-    <value>Genres für Titel, für die MusicBrainz keine hat, aus den Tags, die Hörer dem Artist gegeben haben. Braucht deinen eigenen kostenlosen API-Key; Last.fm bekommt dafür die Artist-Namen.</value>
+    <value>Genres für Titel, für die MusicBrainz keine hat, aus den Tags, die Hörer dem Artist gegeben haben. Braucht deinen eigenen API-Key aus einem Konto mit Last.fm Pro (kostenpflichtig); Last.fm bekommt dafür die Artist-Namen.</value>
+  </data>
+  <data name="Settings_LastFmProRequired" xml:space="preserve">
+    <value>Last.fm lehnt diesen Key ab: Das Konto dahinter hat kein Pro-Abo. Bereits geholte Genres bleiben.</value>
   </data>
   <data name="Settings_LastFmGetKey" xml:space="preserve">
     <value>Key anlegen</value>
@@ -1868,5 +1889,245 @@
   </data>
   <data name="Detail_ApplePending" xml:space="preserve">
     <value>Folgt mit dem nächsten Export</value>
+  </data>
+  <data name="Nav_Discover" xml:space="preserve">
+    <value>Entdecken</value>
+  </data>
+  <data name="Discover_Title" xml:space="preserve">
+    <value>Entdecken</value>
+  </data>
+  <data name="Discover_Subtitle" xml:space="preserve">
+    <value>Neue Songs für dich</value>
+  </data>
+  <data name="Discover_AutoPlay" xml:space="preserve">
+    <value>Auto-Hörprobe</value>
+  </data>
+  <data name="Discover_AutoPlayHint" xml:space="preserve">
+    <value>Spielt den Song jeder Karte etwa ab dem ersten Refrain, sobald er geladen ist</value>
+  </data>
+  <data name="Discover_IntroTitle" xml:space="preserve">
+    <value>Neue Musik finden</value>
+  </data>
+  <data name="Discover_IntroText" xml:space="preserve">
+    <value>Tapedeck legt dir einen Stapel mit Songs hin, die zu deiner Bibliothek passen: meist nah an deinem Geschmack, ganz am Ende ein paar mutige. Nach rechts wischen lädt einen Song, nach links siehst du ihn nie wieder.</value>
+  </data>
+  <data name="Discover_IntroPrivacy" xml:space="preserve">
+    <value>Dafür fragt Tapedeck bei ListenBrainz und MusicBrainz nach deinen Songs. Gesendet werden nur deren MusicBrainz-IDs, kein Name und kein Konto. Hörproben kommen von YouTube.</value>
+  </data>
+  <data name="Discover_Start" xml:space="preserve">
+    <value>Ersten Stapel austeilen</value>
+  </data>
+  <data name="Discover_Loading" xml:space="preserve">
+    <value>Dein Stapel wird gemischt. Beim ersten Mal dauert das etwa eine halbe Minute.</value>
+  </data>
+  <data name="Discover_LoadingStart" xml:space="preserve">
+    <value>Stapel rund um „{0}“ wird gemischt …</value>
+  </data>
+  <data name="Discover_StartWith" xml:space="preserve">
+    <value>Mit Artist oder Song starten</value>
+  </data>
+  <data name="Discover_StartWithHint" xml:space="preserve">
+    <value>Zum Beispiel „OneRepublic“: gibt dir mehr Songs davon und ähnliche Musik. Dein Text geht an YouTube Music.</value>
+  </data>
+  <data name="Discover_StartFrom" xml:space="preserve">
+    <value>Austeilen</value>
+  </data>
+  <data name="Discover_StartedFrom" xml:space="preserve">
+    <value>Rund um {0}</value>
+  </data>
+  <data name="Discover_ClearStart" xml:space="preserve">
+    <value>Ganze Bibliothek</value>
+  </data>
+  <data name="Discover_ClearStartHint" xml:space="preserve">
+    <value>Wieder einen Stapel austeilen, der zu deiner ganzen Bibliothek passt</value>
+  </data>
+  <data name="Discover_StartNotFound" xml:space="preserve">
+    <value>Nichts Neues zu „{0}“ gefunden.</value>
+  </data>
+  <data name="Discover_BecauseStart" xml:space="preserve">
+    <value>Passt zu {0}</value>
+  </data>
+  <data name="Discover_BecauseStartArtist" xml:space="preserve">
+    <value>Mehr von deinem Start: {0}</value>
+  </data>
+  <data name="Discover_AllGenres" xml:space="preserve">
+    <value>Alle Genres</value>
+  </data>
+  <data name="Discover_Genre" xml:space="preserve">
+    <value>Genre</value>
+  </data>
+  <data name="Discover_GenreHint" xml:space="preserve">
+    <value>Nur Songs von Artists dieses Genres. Die Genres kommen aus deiner Bibliothek und mit einem Last.fm-Pro-Key von Last.fm.</value>
+  </data>
+  <data name="Discover_FromYear" xml:space="preserve">
+    <value>Von</value>
+  </data>
+  <data name="Discover_ToYear" xml:space="preserve">
+    <value>Bis</value>
+  </data>
+  <data name="Discover_FromYearName" xml:space="preserve">
+    <value>Ab Jahr</value>
+  </data>
+  <data name="Discover_ToYearName" xml:space="preserve">
+    <value>Bis Jahr</value>
+  </data>
+  <data name="Discover_YearHint" xml:space="preserve">
+    <value>Jahr des Albums. Neuauflagen und Best-ofs zählen mit ihrem eigenen Jahr.</value>
+  </data>
+  <data name="Discover_YearInvalid" xml:space="preserve">
+    <value>Bitte Jahre vierstellig eingeben, zum Beispiel 2010.</value>
+  </data>
+  <data name="Discover_YearsFrom" xml:space="preserve">
+    <value>ab {0}</value>
+  </data>
+  <data name="Discover_YearsTo" xml:space="preserve">
+    <value>bis {0}</value>
+  </data>
+  <data name="Discover_FilterNotFound" xml:space="preserve">
+    <value>Nichts Neues zu „{0}“ gefunden. Probier mehr Jahre oder ein anderes Genre.</value>
+  </data>
+  <data name="Discover_GenreNoKey" xml:space="preserve">
+    <value>Tapedeck kennt nur die Genres der Artists aus deiner Bibliothek, deshalb können andere Genres dabei sein.</value>
+  </data>
+  <data name="Discover_RetryFailed" xml:space="preserve">
+    <value>Fehlgeschlagene wiederholen ({0})</value>
+  </data>
+  <data name="Discover_LoadFailed" xml:space="preserve">
+    <value>Der Stapel konnte nicht gemischt werden: {0}</value>
+  </data>
+  <data name="Discover_SaveFailed" xml:space="preserve">
+    <value>Deine Entscheidung konnte nicht gespeichert werden: {0}</value>
+  </data>
+  <data name="Discover_Empty" xml:space="preserve">
+    <value>Noch nichts zu empfehlen. Gleiche deine Songs erst mit MusicBrainz ab, dann weiß Tapedeck, wonach es suchen soll.</value>
+  </data>
+  <data name="Discover_FinishedTitle" xml:space="preserve">
+    <value>Das war der Stapel</value>
+  </data>
+  <data name="Discover_FinishedText" xml:space="preserve">
+    <value>Du hast {0} von {1} Songs genommen.</value>
+  </data>
+  <data name="Discover_NewStack" xml:space="preserve">
+    <value>Neuen Stapel austeilen</value>
+  </data>
+  <data name="Discover_Position" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="Discover_ZoneSafe" xml:space="preserve">
+    <value>Sichere Sache</value>
+  </data>
+  <data name="Discover_ZoneNear" xml:space="preserve">
+    <value>Nah dran</value>
+  </data>
+  <data name="Discover_ZoneNew" xml:space="preserve">
+    <value>Neu für dich</value>
+  </data>
+  <data name="Discover_ZoneBold" xml:space="preserve">
+    <value>Mutig</value>
+  </data>
+  <data name="Discover_Because" xml:space="preserve">
+    <value>Weil du {0} hast</value>
+  </data>
+  <data name="Discover_BecauseAlbum" xml:space="preserve">
+    <value>Du hast schon {0} Songs aus diesem Album</value>
+  </data>
+  <data name="Discover_BecauseVia" xml:space="preserve">
+    <value>Ähnlich wie {0}, und das passt zu deiner Bibliothek</value>
+  </data>
+  <data name="Discover_Want" xml:space="preserve">
+    <value>Will ich</value>
+  </data>
+  <data name="Discover_WantHint" xml:space="preserve">
+    <value>Song laden (Pfeil rechts)</value>
+  </data>
+  <data name="Discover_Never" xml:space="preserve">
+    <value>Nein danke</value>
+  </data>
+  <data name="Discover_NeverHint" xml:space="preserve">
+    <value>Diesen Song nie wieder empfehlen (Pfeil links)</value>
+  </data>
+  <data name="Discover_Later" xml:space="preserve">
+    <value>Später</value>
+  </data>
+  <data name="Discover_LaterHint" xml:space="preserve">
+    <value>Kommt frühestens in zwei Wochen wieder (Pfeil unten)</value>
+  </data>
+  <data name="Discover_Undo" xml:space="preserve">
+    <value>Rückgängig</value>
+  </data>
+  <data name="Discover_UndoHint" xml:space="preserve">
+    <value>Letzte Karte zurückholen (Strg+Z)</value>
+  </data>
+  <data name="Discover_UndoAdded" xml:space="preserve">
+    <value>„{0}“ ist schon in deiner Bibliothek und bleibt dort.</value>
+  </data>
+  <data name="Discover_Listen" xml:space="preserve">
+    <value>Reinhören</value>
+  </data>
+  <data name="Discover_ListenHint" xml:space="preserve">
+    <value>Song abspielen (Leertaste oder Karte antippen)</value>
+  </data>
+  <data name="Discover_PauseHint" xml:space="preserve">
+    <value>Pausieren (Leertaste oder Karte antippen)</value>
+  </data>
+  <data name="Discover_BlockArtist" xml:space="preserve">
+    <value>Artist ausblenden</value>
+  </data>
+  <data name="Discover_BlockArtistHint" xml:space="preserve">
+    <value>Nie wieder etwas von diesem Artist empfehlen</value>
+  </data>
+  <data name="Discover_WholeArtist" xml:space="preserve">
+    <value>Ganzer Artist</value>
+  </data>
+  <data name="Discover_Queue" xml:space="preserve">
+    <value>Warteschlange</value>
+  </data>
+  <data name="Discover_QueueEmpty" xml:space="preserve">
+    <value>Hier erscheinen Songs, die du willst, während Tapedeck sie sucht und lädt.</value>
+  </data>
+  <data name="Discover_Dismissed" xml:space="preserve">
+    <value>Aussortiert</value>
+  </data>
+  <data name="Discover_DismissedEmpty" xml:space="preserve">
+    <value>Hier landen Songs und Artists, die du nicht willst. Du kannst sie jederzeit zurückholen.</value>
+  </data>
+  <data name="Discover_Restore" xml:space="preserve">
+    <value>Zurückholen</value>
+  </data>
+  <data name="Discover_RestoreHint" xml:space="preserve">
+    <value>Darf wieder empfohlen werden</value>
+  </data>
+  <data name="Discover_StateQueued" xml:space="preserve">
+    <value>Wartet</value>
+  </data>
+  <data name="Discover_StateSearching" xml:space="preserve">
+    <value>Suche auf YouTube …</value>
+  </data>
+  <data name="Discover_StateUnsure" xml:space="preserve">
+    <value>Ist es das hier?</value>
+  </data>
+  <data name="Discover_StateNotFound" xml:space="preserve">
+    <value>Nicht auf YouTube gefunden</value>
+  </data>
+  <data name="Discover_StateFailed" xml:space="preserve">
+    <value>Hat nicht geklappt</value>
+  </data>
+  <data name="Discover_StateAdded" xml:space="preserve">
+    <value>In deiner Bibliothek</value>
+  </data>
+  <data name="Discover_Accept" xml:space="preserve">
+    <value>Nehmen</value>
+  </data>
+  <data name="Discover_AcceptHint" xml:space="preserve">
+    <value>Dieses Video laden</value>
+  </data>
+  <data name="Discover_Retry" xml:space="preserve">
+    <value>Nochmal versuchen</value>
+  </data>
+  <data name="Discover_Remove" xml:space="preserve">
+    <value>Aus der Warteschlange nehmen</value>
+  </data>
+  <data name="Discover_Throttled" xml:space="preserve">
+    <value>YouTube braucht eine Pause. Suche und Hörproben gehen in {0} Minuten weiter, wischen kannst du trotzdem.</value>
   </data>
 </root>
