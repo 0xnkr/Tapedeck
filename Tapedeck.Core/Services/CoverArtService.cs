@@ -12,10 +12,12 @@ public sealed class CoverArtService(AppPaths paths, HttpClient http)
     private const string SIZE = "front-500";
 
     /// <returns>Local path, or <c>null</c> when neither the release nor its release group has a front cover.</returns>
-    public async Task<string?> DownloadAsync(string releaseId, string? releaseGroupId, CancellationToken ct = default)
+    /// <param name="folder">Where to keep the file; <c>null</c> for the covers of the library.</param>
+    public async Task<string?> DownloadAsync(string releaseId, string? releaseGroupId, CancellationToken ct = default, string? folder = null)
     {
-        Directory.CreateDirectory(paths.CoversDir);
-        var target = Path.Combine(paths.CoversDir, $"{releaseId}.jpg");
+        folder ??= paths.CoversDir;
+        Directory.CreateDirectory(folder);
+        var target = Path.Combine(folder, $"{releaseId}.jpg");
         if (File.Exists(target))
             return target;
 
@@ -26,18 +28,26 @@ public sealed class CoverArtService(AppPaths paths, HttpClient http)
 
         foreach (var url in sources)
         {
-            using var response = await http.GetAsync(url, ct);
-            if (!response.IsSuccessStatusCode)
-                continue;
-
-            // write to a temp file first, so a cancelled download never leaves half an image behind
-            var temp = target + ".tmp";
-            await using (var file = File.Create(temp))
-                await response.Content.CopyToAsync(file, ct);
-            File.Move(temp, target, overwrite: true);
-            return target;
+            if (await this.DownloadImageAsync(url, target, ct))
+                return target;
         }
 
         return null;
+    }
+
+    /// <summary>Any image from the web, e.g. a cover YouTube Music names.</summary>
+    /// <returns><c>false</c> when the server does not have it.</returns>
+    public async Task<bool> DownloadImageAsync(string url, string target, CancellationToken ct = default)
+    {
+        using var response = await http.GetAsync(url, ct);
+        if (!response.IsSuccessStatusCode)
+            return false;
+
+        // write to a temp file first, so a cancelled download never leaves half an image behind
+        var temp = target + ".tmp";
+        await using (var file = File.Create(temp))
+            await response.Content.CopyToAsync(file, ct);
+        File.Move(temp, target, overwrite: true);
+        return true;
     }
 }
