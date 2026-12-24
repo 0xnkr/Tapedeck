@@ -71,6 +71,22 @@ public sealed class SpotifyMatchTests : IAsyncLifetime
         Assert.Equal("jKr3SSF2-Bw", match.Best!.Video.VideoId);
     }
 
+    [Theory]
+    [InlineData("\n\n")]
+    // the plain search puts the description in one line
+    [InlineData(" ")]
+    public void Cover_naming_the_original_artist_as_composer_is_not_the_song(string lineBreak)
+    {
+        var description = string.Join(lineBreak, "Provided to YouTube by Zebralution GmbH", "Don't Start Now · Monaveen feat. Sky Glow",
+            "Streaming Radio Playlist", "℗ 2019 Hit Universe", "Composer: Ailin Caroline, Dua Lipa");
+        var cover = new YtSearchResult("4cOIZGmXu-Q", "Don't Start Now", "Release - Topic", 199, 494, description, ["Monaveen feat. Sky Glow"]);
+        var song = Song("Dua Lipa", "Don't Start Now");
+
+        Assert.Equal(SpotifyMatchState.NotFound, SpotifyYtMatcher.Match(song, [cover]).State);
+        var original = cover with { VideoId = "tHvRpsrnEbc", Description = description.Replace("Monaveen feat. Sky Glow", "Dua Lipa"), Artists = null };
+        Assert.Equal("tHvRpsrnEbc", SpotifyYtMatcher.Match(song, [cover, original]).Best?.Video.VideoId);
+    }
+
     [Fact]
     public void Without_a_known_length_the_most_watched_topic_upload_wins()
     {
