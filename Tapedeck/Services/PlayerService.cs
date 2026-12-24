@@ -33,6 +33,9 @@ public abstract partial class PlayerService(ILogger log) : ObservableObject, IDi
 
     private CancellationTokenSource? run;
     private Task? loop;
+    private Task stopping = Task.CompletedTask;
+    // a newer play or stop makes a play that still waits for the old track to end void
+    private int newest;
     // requests from the UI thread to the loop
     private bool pauseRequested;
     private TimeSpan? seekRequest;
@@ -94,8 +97,10 @@ public abstract partial class PlayerService(ILogger log) : ObservableObject, IDi
             this.TogglePause();
             return;
         }
-        await this.StopAsync();
-        this.Start(request);
+        var mine = ++this.newest;
+        await this.StopLoadedAsync();
+        if (mine == this.newest)
+            this.Start(request);
     }
 
     [RelayCommand]
@@ -119,7 +124,17 @@ public abstract partial class PlayerService(ILogger log) : ObservableObject, IDi
 
     /// <summary>Stops and unloads the track, which closes its file.</summary>
     [RelayCommand]
-    public async Task StopAsync()
+    public Task StopAsync()
+    {
+        this.newest++;
+        return this.StopLoadedAsync();
+    }
+
+    // Several callers share one stop: a second one that found nothing left to stop would let the next track start,
+    // and the first would then clear that track's state.
+    private Task StopLoadedAsync() => this.stopping.IsCompleted ? this.stopping = this.StopRunAsync() : this.stopping;
+
+    private async Task StopRunAsync()
     {
         var cts = this.run;
         var task = this.loop;
