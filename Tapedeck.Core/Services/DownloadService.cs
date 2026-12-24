@@ -24,6 +24,9 @@ public sealed class DownloadService(
 
     public const string FORMAT = "opus";
 
+    // measured: about one download in four is refused, mostly not twice in a row
+    private static readonly TimeSpan[] RETRY_DELAYS = [TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(6)];
+
     // choosing a free file name and taking it is one step for all downloads of the app
     private static readonly SemaphoreSlim NAMING = new(1, 1);
 
@@ -40,8 +43,7 @@ public sealed class DownloadService(
 
         try
         {
-            var downloaded = await YtDlpDownload.RunAsync(tools, track.Url,
-                Path.Combine(paths.TempDir, $"{track.VideoId}.%(ext)s"), FORMAT, progress, ct, this.log);
+            var downloaded = await this.FetchAsync(track, progress, ct);
 
             string fileName;
             // parallel downloads of two songs with the same name must not pick the same free name
@@ -88,6 +90,26 @@ public sealed class DownloadService(
             await repository.UpdateDownloadStateAsync(trackId, DownloadStatus.Error, errorMsg: ex.Message);
             this.CleanTemp(track.VideoId);
             throw;
+        }
+    }
+
+    /// <summary>Downloads the audio; a refusal of YouTube that has nothing to do with the video is tried again.</summary>
+    private async Task<string> FetchAsync(TrackDisplay track, IProgress<double>? progress, CancellationToken ct)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            try
+            {
+                return await YtDlpDownload.RunAsync(tools, track.Url, Path.Combine(paths.TempDir, $"{track.VideoId}.%(ext)s"), FORMAT,
+                    progress, ct, this.log);
+            }
+            catch (InvalidOperationException ex) when (attempt < RETRY_DELAYS.Length && YtDlpDownload.IsRandomRefusal(ex.Message))
+            {
+                this.log.LogInformation("YouTube refused {VideoId}, trying again in {Seconds} s", track.VideoId, RETRY_DELAYS[attempt].TotalSeconds);
+                this.CleanTemp(track.VideoId);
+                progress?.Report(0);
+                await Task.Delay(RETRY_DELAYS[attempt], ct);
+            }
         }
     }
 

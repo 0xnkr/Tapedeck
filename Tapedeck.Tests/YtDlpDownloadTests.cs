@@ -4,6 +4,29 @@ namespace Tapedeck.Tests;
 
 public sealed class YtDlpDownloadTests
 {
+    [Theory]
+    [InlineData("ERROR: unable to download video data: HTTP Error 403: Forbidden", true)]
+    [InlineData("ERROR: [youtube] x: Video unavailable", false)]
+    [InlineData("ERROR: HTTP Error 403: Forbidden. Sign in to confirm you're not a bot", false)]
+    public void Only_random_refusals_are_repeated(string error, bool expected)
+    {
+        Assert.Equal(expected, YtDlpDownload.IsRandomRefusal(error));
+    }
+
+    [Theory]
+    // a single program: magic, then the processor, both little endian
+    [InlineData("CFFAEDFE0C000001", true)]
+    [InlineData("CFFAEDFE07000001", false)]
+    // several in one file, big endian: Intel first, then Apple silicon (yt-dlp_macos)
+    [InlineData("CAFEBABE00000002" + "0100000700000003000040000000000000000000" + "0100000C00000000000080000000000000000000", true)]
+    [InlineData("CAFEBABE00000001" + "0100000700000003000040000000000000000000", false)]
+    [InlineData("4D5A900003000000", false)]
+    [InlineData("CFFA", false)]
+    public void Programs_for_Apple_silicon_are_recognized(string header, bool expected)
+    {
+        Assert.Equal(expected, MacFFmpeg.IsArm64(Convert.FromHexString(header)));
+    }
+
     [Fact]
     public void Arguments_ask_for_the_best_audio_as_opus_with_progress_and_the_final_file()
     {
