@@ -14,14 +14,20 @@ public sealed class ToolService(AppPaths paths, ILogger<ToolService>? logger = n
     private readonly ILogger log = (ILogger?)logger ?? NullLogger.Instance;
 
     public string YtDlpPath => Path.Combine(paths.ToolsDir, Utils.YtDlpBinaryName);
-    public string FFmpegPath => Path.Combine(paths.ToolsDir, Utils.FfmpegBinaryName);
+    // on a Mac an ffmpeg from Homebrew fills in while the own one is missing
+    public string FFmpegPath => this.HasOwnFFmpeg ? this.OwnFFmpegPath : MacFFmpeg.FindInstalled() ?? this.OwnFFmpegPath;
+
+    private string OwnFFmpegPath => Path.Combine(paths.ToolsDir, Utils.FfmpegBinaryName);
+
+    // earlier versions put the Intel build on every Mac
+    private bool HasOwnFFmpeg => File.Exists(this.OwnFFmpegPath) && (!MacFFmpeg.IsAppleSilicon || MacFFmpeg.IsArm64(this.OwnFFmpegPath));
     public string DenoPath => Path.Combine(paths.ToolsDir, OperatingSystem.IsWindows() ? "deno.exe" : "deno");
 
     public string JsRuntimeName => "Deno";
 
-    public bool IsReady => File.Exists(this.YtDlpPath) && File.Exists(this.FFmpegPath) && File.Exists(this.DenoPath);
+    public bool IsReady => File.Exists(this.YtDlpPath) && this.HasFFmpeg && File.Exists(this.DenoPath);
 
-    public bool HasFFmpeg => File.Exists(this.FFmpegPath);
+    public bool HasFFmpeg => this.HasOwnFFmpeg || MacFFmpeg.FindInstalled() is not null;
 
     /// <summary>Downloads missing binaries. Existing ones are left untouched.</summary>
     public async Task SetupAsync()
@@ -32,16 +38,43 @@ public sealed class ToolService(AppPaths paths, ILogger<ToolService>? logger = n
             this.log.LogInformation("Downloading yt-dlp into {ToolsDir}", paths.ToolsDir);
             await Utils.DownloadYtDlp(paths.ToolsDir);
         }
-        if (!File.Exists(this.FFmpegPath))
+        if (!this.HasOwnFFmpeg)
         {
             this.log.LogInformation("Downloading ffmpeg into {ToolsDir}", paths.ToolsDir);
-            await Utils.DownloadFFmpeg(paths.ToolsDir);
+            try
+            {
+                if (MacFFmpeg.IsAppleSilicon)
+                    await MacFFmpeg.DownloadAsync(this.OwnFFmpegPath);
+                else
+                    await Utils.DownloadFFmpeg(paths.ToolsDir);
+            }
+            catch (Exception ex) when (MacFFmpeg.FindInstalled() is not null)
+            {
+                this.log.LogWarning("Using {Path}, ffmpeg could not be downloaded: {Error}", this.FFmpegPath, ex.Message);
+            }
         }
         if (!File.Exists(this.DenoPath))
         {
             this.log.LogInformation("Downloading Deno into {ToolsDir}", paths.ToolsDir);
             await Utils.DownloadDeno(paths.ToolsDir);
         }
+    }
+
+    /// <summary>Downloads again what is there but does not start, and what is missing.</summary>
+    public async Task RepairAsync()
+    {
+        var versions = await this.GetVersionsAsync();
+        foreach (var (version, path) in new[] { (versions.YtDlp, this.YtDlpPath), (versions.FFmpeg, this.OwnFFmpegPath), (versions.JsRuntime, this.DenoPath) })
+        {
+            if (version is not null || !File.Exists(path))
+                continue;
+            this.log.LogWarning("{Tool} does not start, downloading it again", Path.GetFileName(path));
+            File.Delete(path);
+        }
+        await this.SetupAsync();
+        versions = await this.GetVersionsAsync();
+        this.log.LogInformation("Tools after the repair: yt-dlp {YtDlp}, ffmpeg {FFmpeg}, Deno {Deno}", versions.YtDlp ?? "missing",
+            versions.FFmpeg ?? "missing", versions.JsRuntime ?? "missing");
     }
 
     public ProcessStartInfo YtDlp(bool withJsRuntime = true) =>

@@ -652,6 +652,10 @@
     <value>Cancel downloads</value>
     <comment>Bulk action while downloads run</comment>
   </data>
+  <data name="Library_RetryFailed" xml:space="preserve">
+    <value>Try failed ones again ({0})</value>
+    <comment>Bulk action, shown when downloads failed; {0} is how many</comment>
+  </data>
   <data name="Library_DownloadMissing" xml:space="preserve">
     <value>Download missing</value>
     <comment>Bulk action, shown when files are missing</comment>
@@ -1568,6 +1572,26 @@
     <value>Loud and quiet tracks play equally loud in Tapedeck, from the next track on. The files get their volume level through “Write tags” either way.</value>
     <comment>Hint below Settings_LevelPlayback; “Write tags” is Library_WriteAllTags</comment>
   </data>
+  <data name="Tools_Install" xml:space="preserve">
+    <value>Install missing tools</value>
+    <comment>Button below the tools in the settings, shown when one is missing or does not start</comment>
+  </data>
+  <data name="Tools_InstallHint" xml:space="preserve">
+    <value>Downloads the tools again that are missing or do not start.</value>
+    <comment>Tooltip of Tools_Install</comment>
+  </data>
+  <data name="Notice_ToolsFailed" xml:space="preserve">
+    <value>The tools could not be installed: {0}</value>
+    <comment>{0} is the error message</comment>
+  </data>
+  <data name="Notice_ToolsDoNotStart" xml:space="preserve">
+    <value>The tools were downloaded, but one still does not start. The log says which.</value>
+    <comment>Notice in the settings after installing the tools</comment>
+  </data>
+  <data name="Confirm_ToolsInstalled" xml:space="preserve">
+    <value>Tools installed</value>
+    <comment>Short confirmation toast</comment>
+  </data>
   <data name="Tools_OpenLog" xml:space="preserve">
     <value>Open log</value>
     <comment>Button in the Tapedeck row of the tools: opens the log file in a text editor</comment>
@@ -1937,8 +1961,12 @@
     <comment>Error line; {0} number of tracks</comment>
   </data>
   <data name="Settings_LastFmHint" xml:space="preserve">
-    <value>Genres for tracks MusicBrainz has none for, from the tags listeners gave the artist. Needs your own free API key; Last.fm gets the artist names.</value>
+    <value>Genres for tracks MusicBrainz has none for, from the tags listeners gave the artist. Needs your own API key from an account with Last.fm Pro (paid); Last.fm gets the artist names.</value>
     <comment>Hint below Last.fm in the settings</comment>
+  </data>
+  <data name="Settings_LastFmProRequired" xml:space="preserve">
+    <value>Last.fm refuses this key: its account has no Pro subscription. Genres already fetched stay.</value>
+    <comment>Below Settings_LastFmHint, once Last.fm answered that the key needs a paid subscription</comment>
   </data>
   <data name="Settings_LastFmGetKey" xml:space="preserve">
     <value>Get a key</value>
@@ -2487,5 +2515,325 @@
   <data name="Detail_ApplePending" xml:space="preserve">
     <value>Follows with the next export</value>
     <comment>State of a track's M4A copy: missing or outdated, the background export will write it</comment>
+  </data>
+  <data name="Nav_Discover" xml:space="preserve">
+    <value>Discover</value>
+    <comment>Navigation rail</comment>
+  </data>
+  <data name="Discover_Title" xml:space="preserve">
+    <value>Discover</value>
+    <comment>Page title</comment>
+  </data>
+  <data name="Discover_Subtitle" xml:space="preserve">
+    <value>New songs for you</value>
+    <comment>Below the page title</comment>
+  </data>
+  <data name="Discover_AutoPlay" xml:space="preserve">
+    <value>Play automatically</value>
+    <comment>Checkbox in the page header</comment>
+  </data>
+  <data name="Discover_AutoPlayHint" xml:space="preserve">
+    <value>Plays the song of every card from about the first chorus as soon as it is loaded</value>
+    <comment>Tooltip of the checkbox</comment>
+  </data>
+  <data name="Discover_IntroTitle" xml:space="preserve">
+    <value>Find new music</value>
+    <comment>Before the first stack</comment>
+  </data>
+  <data name="Discover_IntroText" xml:space="preserve">
+    <value>Tapedeck deals you a stack of songs that fit your library: mostly close to your taste, a few daring ones at the very end. Swipe right to download a song, left to never see it again.</value>
+    <comment>Before the first stack: how it works</comment>
+  </data>
+  <data name="Discover_IntroPrivacy" xml:space="preserve">
+    <value>For this, Tapedeck asks ListenBrainz and MusicBrainz about your songs. It only sends their MusicBrainz IDs, no name or account. Excerpts come from YouTube.</value>
+    <comment>Before the first stack: what is sent where</comment>
+  </data>
+  <data name="Discover_Start" xml:space="preserve">
+    <value>Deal the first stack</value>
+    <comment>Button that starts the first stack</comment>
+  </data>
+  <data name="Discover_Loading" xml:space="preserve">
+    <value>Putting your stack together. The first time takes about half a minute.</value>
+    <comment>While the stack is put together</comment>
+  </data>
+  <data name="Discover_LoadingStart" xml:space="preserve">
+    <value>Putting together a stack around “{0}” …</value>
+    <comment>While a stack around an artist or song is put together; {0} is what the user typed</comment>
+  </data>
+  <data name="Discover_StartWith" xml:space="preserve">
+    <value>Start with an artist or song</value>
+    <comment>Placeholder of the text field for a stack around something, e.g. "OneRepublic"</comment>
+  </data>
+  <data name="Discover_StartWithHint" xml:space="preserve">
+    <value>For example “OneRepublic”: deals more songs by them and similar music. What you type is sent to YouTube Music.</value>
+    <comment>Tooltip of the text field and its button</comment>
+  </data>
+  <data name="Discover_StartFrom" xml:space="preserve">
+    <value>Deal</value>
+    <comment>Button: deals a stack around the typed artist or song</comment>
+  </data>
+  <data name="Discover_StartedFrom" xml:space="preserve">
+    <value>Around {0}</value>
+    <comment>What the current stack is around; {0} is an artist or "Artist – Title"</comment>
+  </data>
+  <data name="Discover_ClearStart" xml:space="preserve">
+    <value>Whole library</value>
+    <comment>Button: back to a stack that fits the whole library</comment>
+  </data>
+  <data name="Discover_ClearStartHint" xml:space="preserve">
+    <value>Deal a stack that fits your whole library again</value>
+    <comment>Tooltip of the button "Whole library"</comment>
+  </data>
+  <data name="Discover_StartNotFound" xml:space="preserve">
+    <value>Nothing new found for “{0}”.</value>
+    <comment>No song for a stack around what the user typed ({0})</comment>
+  </data>
+  <data name="Discover_BecauseStart" xml:space="preserve">
+    <value>Goes with {0}</value>
+    <comment>Why a song is recommended in a stack around {0}</comment>
+  </data>
+  <data name="Discover_BecauseStartArtist" xml:space="preserve">
+    <value>More of what you started with: {0}</value>
+    <comment>Why a song by the artist the user started with is recommended; {0} is the artist or "Artist – Title"</comment>
+  </data>
+  <data name="Discover_AllGenres" xml:space="preserve">
+    <value>All genres</value>
+    <comment>Choice of the genre filter: no limit</comment>
+  </data>
+  <data name="Discover_Genre" xml:space="preserve">
+    <value>Genre</value>
+    <comment>Name of the genre filter for screen readers</comment>
+  </data>
+  <data name="Discover_GenreHint" xml:space="preserve">
+    <value>Only songs by artists of this genre. Genres come from your library and, with a Last.fm Pro key, from Last.fm.</value>
+    <comment>Tooltip of the genre filter</comment>
+  </data>
+  <data name="Discover_FromYear" xml:space="preserve">
+    <value>From</value>
+    <comment>Placeholder of the field for the first year, very short</comment>
+  </data>
+  <data name="Discover_ToYear" xml:space="preserve">
+    <value>To</value>
+    <comment>Placeholder of the field for the last year, very short</comment>
+  </data>
+  <data name="Discover_FromYearName" xml:space="preserve">
+    <value>From year</value>
+    <comment>Name of the field for the first year for screen readers</comment>
+  </data>
+  <data name="Discover_ToYearName" xml:space="preserve">
+    <value>To year</value>
+    <comment>Name of the field for the last year for screen readers</comment>
+  </data>
+  <data name="Discover_YearHint" xml:space="preserve">
+    <value>Year of the album. Later editions and compilations count with their own year.</value>
+    <comment>Tooltip of the year fields</comment>
+  </data>
+  <data name="Discover_YearInvalid" xml:space="preserve">
+    <value>Please enter years with four digits, for example 2010.</value>
+    <comment>A year field holds something else</comment>
+  </data>
+  <data name="Discover_YearsFrom" xml:space="preserve">
+    <value>from {0}</value>
+    <comment>What a stack is limited to, only a first year; {0} is a year</comment>
+  </data>
+  <data name="Discover_YearsTo" xml:space="preserve">
+    <value>up to {0}</value>
+    <comment>What a stack is limited to, only a last year; {0} is a year</comment>
+  </data>
+  <data name="Discover_FilterNotFound" xml:space="preserve">
+    <value>Nothing new found for “{0}”. Try more years or another genre.</value>
+    <comment>No song fits the years or genre; {0} is e.g. "Rock · 2010–2013"</comment>
+  </data>
+  <data name="Discover_GenreNoKey" xml:space="preserve">
+    <value>Tapedeck only knows the genres of artists in your library, so other genres may slip in.</value>
+    <comment>Notice above a stack limited to a genre</comment>
+  </data>
+  <data name="Discover_RetryFailed" xml:space="preserve">
+    <value>Try failed ones again ({0})</value>
+    <comment>Button above the queue on the Discover page; {0} is how many songs failed</comment>
+  </data>
+  <data name="Discover_LoadFailed" xml:space="preserve">
+    <value>No stack could be put together: {0}</value>
+    <comment>{0} = error</comment>
+  </data>
+  <data name="Discover_SaveFailed" xml:space="preserve">
+    <value>Your decision could not be saved: {0}</value>
+    <comment>{0} = error</comment>
+  </data>
+  <data name="Discover_Empty" xml:space="preserve">
+    <value>Nothing to recommend yet. Match your songs with MusicBrainz first, then Tapedeck knows what to look for.</value>
+    <comment>No recommendation could be made</comment>
+  </data>
+  <data name="Discover_FinishedTitle" xml:space="preserve">
+    <value>That was the stack</value>
+    <comment>All cards are decided</comment>
+  </data>
+  <data name="Discover_FinishedText" xml:space="preserve">
+    <value>You took {0} of {1} songs.</value>
+    <comment>{0} = songs taken, {1} = cards</comment>
+  </data>
+  <data name="Discover_NewStack" xml:space="preserve">
+    <value>Deal a new stack</value>
+    <comment>Button after the last card</comment>
+  </data>
+  <data name="Discover_Position" xml:space="preserve">
+    <value>{0} of {1}</value>
+    <comment>{0} = current card, {1} = cards in the stack</comment>
+  </data>
+  <data name="Discover_ZoneSafe" xml:space="preserve">
+    <value>Safe bet</value>
+    <comment>How far the song is from the library, 1 of 4</comment>
+  </data>
+  <data name="Discover_ZoneNear" xml:space="preserve">
+    <value>Close by</value>
+    <comment>How far the song is from the library, 2 of 4</comment>
+  </data>
+  <data name="Discover_ZoneNew" xml:space="preserve">
+    <value>New to you</value>
+    <comment>How far the song is from the library, 3 of 4</comment>
+  </data>
+  <data name="Discover_ZoneBold" xml:space="preserve">
+    <value>Daring</value>
+    <comment>How far the song is from the library, 4 of 4</comment>
+  </data>
+  <data name="Discover_Because" xml:space="preserve">
+    <value>Because you have {0}</value>
+    <comment>{0} = one or two songs of the library</comment>
+  </data>
+  <data name="Discover_BecauseAlbum" xml:space="preserve">
+    <value>You already have {0} songs from this album</value>
+    <comment>{0} = number, at least 2</comment>
+  </data>
+  <data name="Discover_BecauseVia" xml:space="preserve">
+    <value>Similar to {0}, which fits your library</value>
+    <comment>{0} = a song that is not in the library</comment>
+  </data>
+  <data name="Discover_Want" xml:space="preserve">
+    <value>I want it</value>
+    <comment>Button and swipe to the right</comment>
+  </data>
+  <data name="Discover_WantHint" xml:space="preserve">
+    <value>Download the song (right arrow)</value>
+    <comment>Tooltip</comment>
+  </data>
+  <data name="Discover_Never" xml:space="preserve">
+    <value>No thanks</value>
+    <comment>Button and swipe to the left</comment>
+  </data>
+  <data name="Discover_NeverHint" xml:space="preserve">
+    <value>Never recommend this song again (left arrow)</value>
+    <comment>Tooltip</comment>
+  </data>
+  <data name="Discover_Later" xml:space="preserve">
+    <value>Later</value>
+    <comment>Button and swipe down</comment>
+  </data>
+  <data name="Discover_LaterHint" xml:space="preserve">
+    <value>May come back in two weeks (down arrow)</value>
+    <comment>Tooltip</comment>
+  </data>
+  <data name="Discover_Undo" xml:space="preserve">
+    <value>Undo</value>
+    <comment>Brings back the last card</comment>
+  </data>
+  <data name="Discover_UndoHint" xml:space="preserve">
+    <value>Bring back the last card (Ctrl+Z)</value>
+    <comment>Tooltip</comment>
+  </data>
+  <data name="Discover_UndoAdded" xml:space="preserve">
+    <value>“{0}” is already in your library and stays there.</value>
+    <comment>{0} = title</comment>
+  </data>
+  <data name="Discover_Listen" xml:space="preserve">
+    <value>Listen</value>
+    <comment>Plays the excerpt</comment>
+  </data>
+  <data name="Discover_ListenHint" xml:space="preserve">
+    <value>Play the song (space, or tap the card)</value>
+    <comment>Tooltip on the cover</comment>
+  </data>
+  <data name="Discover_PauseHint" xml:space="preserve">
+    <value>Pause (space, or tap the card)</value>
+    <comment>Tooltip on the cover</comment>
+  </data>
+  <data name="Discover_BlockArtist" xml:space="preserve">
+    <value>Hide artist</value>
+    <comment>Never recommend anything by the artist</comment>
+  </data>
+  <data name="Discover_BlockArtistHint" xml:space="preserve">
+    <value>Never recommend anything by this artist again</value>
+    <comment>Tooltip</comment>
+  </data>
+  <data name="Discover_WholeArtist" xml:space="preserve">
+    <value>Whole artist</value>
+    <comment>In the list of hidden songs and artists</comment>
+  </data>
+  <data name="Discover_Queue" xml:space="preserve">
+    <value>Queue</value>
+    <comment>List of the songs being downloaded</comment>
+  </data>
+  <data name="Discover_QueueEmpty" xml:space="preserve">
+    <value>Songs you want show up here while Tapedeck finds and downloads them.</value>
+    <comment>Empty queue</comment>
+  </data>
+  <data name="Discover_Dismissed" xml:space="preserve">
+    <value>Sorted out</value>
+    <comment>List of songs and artists never to recommend</comment>
+  </data>
+  <data name="Discover_DismissedEmpty" xml:space="preserve">
+    <value>Songs and artists you do not want show up here. You can bring them back at any time.</value>
+    <comment>Empty list</comment>
+  </data>
+  <data name="Discover_Restore" xml:space="preserve">
+    <value>Bring back</value>
+    <comment>Takes a song or artist off the list</comment>
+  </data>
+  <data name="Discover_RestoreHint" xml:space="preserve">
+    <value>May be recommended again</value>
+    <comment>Tooltip</comment>
+  </data>
+  <data name="Discover_StateQueued" xml:space="preserve">
+    <value>Waiting</value>
+    <comment>State of a wanted song</comment>
+  </data>
+  <data name="Discover_StateSearching" xml:space="preserve">
+    <value>Searching on YouTube …</value>
+    <comment>State of a wanted song</comment>
+  </data>
+  <data name="Discover_StateUnsure" xml:space="preserve">
+    <value>Is this the right one?</value>
+    <comment>State of a wanted song; the title of the found video follows</comment>
+  </data>
+  <data name="Discover_StateNotFound" xml:space="preserve">
+    <value>Not found on YouTube</value>
+    <comment>State of a wanted song</comment>
+  </data>
+  <data name="Discover_StateFailed" xml:space="preserve">
+    <value>Did not work</value>
+    <comment>State of a wanted song</comment>
+  </data>
+  <data name="Discover_StateAdded" xml:space="preserve">
+    <value>In your library</value>
+    <comment>State of a wanted song</comment>
+  </data>
+  <data name="Discover_Accept" xml:space="preserve">
+    <value>Take it</value>
+    <comment>Takes the uncertain video</comment>
+  </data>
+  <data name="Discover_AcceptHint" xml:space="preserve">
+    <value>Download this video</value>
+    <comment>Tooltip</comment>
+  </data>
+  <data name="Discover_Retry" xml:space="preserve">
+    <value>Try again</value>
+    <comment>Tooltip</comment>
+  </data>
+  <data name="Discover_Remove" xml:space="preserve">
+    <value>Remove from the queue</value>
+    <comment>Tooltip</comment>
+  </data>
+  <data name="Discover_Throttled" xml:space="preserve">
+    <value>YouTube is asking for a break. Searches and excerpts continue in {0} minutes, you can keep swiping.</value>
+    <comment>{0} = minutes</comment>
   </data>
 </root>

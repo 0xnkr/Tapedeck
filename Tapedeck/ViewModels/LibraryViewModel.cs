@@ -105,6 +105,14 @@ public partial class LibraryViewModel(
     [ObservableProperty]
     public partial bool HasMissing { get; private set; }
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasFailed), nameof(RetryFailedText))]
+    public partial int FailedCount { get; private set; }
+
+    public bool HasFailed => this.FailedCount > 0;
+
+    public string RetryFailedText => string.Format(Strings.Library_RetryFailed, this.FailedCount);
+
     /// <summary>The focused row (the first selected one); the detail page and "back" scroll to it.</summary>
     [ObservableProperty]
     public partial TrackRowViewModel? SelectedTrack { get; set; }
@@ -164,7 +172,11 @@ public partial class LibraryViewModel(
         this.all.Clear();
         this.all.AddRange(tracks.Select((track, index) => this.NewRow(track, index + 1)));
         this.OnTracksChanged();
+        this.Reloaded?.Invoke();
     }
+
+    /// <summary>All rows were built anew; whoever keeps some takes them again with <see cref="RowFor"/>.</summary>
+    public event Action? Reloaded;
 
     [RelayCommand(CanExecute = nameof(CanAddLink))]
     private async Task AddLinkAsync()
@@ -252,6 +264,10 @@ public partial class LibraryViewModel(
     /// <summary>Downloads the tracks whose files were deleted or moved outside the app.</summary>
     [RelayCommand]
     private Task DownloadMissingAsync() => this.DownloadAllAsync(DownloadStatus.Missing);
+
+    /// <summary>Downloads the tracks again whose download failed.</summary>
+    [RelayCommand]
+    private Task RetryFailedAsync() => this.DownloadAllAsync(DownloadStatus.Error);
 
     /// <summary>Stops the running batch and every single download.</summary>
     [RelayCommand]
@@ -1024,6 +1040,7 @@ public partial class LibraryViewModel(
     private void OnTracksChanged()
     {
         this.HasMissing = this.all.Any(r => r.Status == DownloadStatus.Missing);
+        this.FailedCount = this.all.Count(r => r.Status == DownloadStatus.Error);
         this.StaleTagsCount = this.all.Count(IsTagWritable);
         // rows built anew (reload, import) learn whether they are the playing track
         this.MarkPlaying();

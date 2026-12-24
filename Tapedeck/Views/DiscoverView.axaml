@@ -1,0 +1,277 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="using:Tapedeck.Resources"
+             xmlns:vm="using:Tapedeck.ViewModels"
+             xmlns:controls="using:Tapedeck.Controls"
+             xmlns:converters="using:Tapedeck.Converters"
+             x:Class="Tapedeck.Views.DiscoverView"
+             x:DataType="vm:DiscoverViewModel">
+
+    <UserControl.DataTemplates>
+        <!-- One card: the cover fills the width, below it the song and why it is here -->
+        <DataTemplate x:DataType="vm:DiscoverCardViewModel">
+            <Border Classes="discover-card">
+                <StackPanel Spacing="{StaticResource Space.3}">
+                    <Border Classes="discover-cover">
+                        <Panel>
+                            <controls:Glyph Data="{StaticResource Icon.Library}" Width="72" Height="72"
+                                            Foreground="{DynamicResource Brush.Text3}"
+                                            HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Image controls:ImageLoader.DecodeWidth="500" controls:ImageLoader.Path="{Binding CoverPath}" Stretch="UniformToFill" />
+                        </Panel>
+                    </Border>
+                    <StackPanel Spacing="{StaticResource Space.1}" Height="84">
+                        <TextBlock Classes="title" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Classes="body" Text="{Binding Byline}" Foreground="{DynamicResource Brush.TextSoft}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Classes="support" Text="{Binding Reason}" Foreground="{DynamicResource Brush.Text2}"
+                                   TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Reason}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <UserControl.Styles>
+        <Style Selector="Border.discover-card">
+            <Setter Property="Background" Value="{DynamicResource Brush.Surface2}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush.OutlineVariant}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{StaticResource Radius.Island}" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Width" Value="290" />
+        </Style>
+        <Style Selector="Border.discover-cover">
+            <Setter Property="Background" Value="{DynamicResource Brush.Surface3}" />
+            <Setter Property="CornerRadius" Value="{StaticResource Radius.Field}" />
+            <Setter Property="ClipToBounds" Value="True" />
+            <Setter Property="Height" Value="256" />
+        </Style>
+        <Style Selector="Button.on-cover">
+            <Setter Property="Background" Value="{DynamicResource Brush.Surface1}" />
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}" />
+        </Style>
+        <Style Selector="Border.swipe-mark">
+            <Setter Property="Background" Value="{DynamicResource Brush.Surface1}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="CornerRadius" Value="{StaticResource Radius.Pill}" />
+            <Setter Property="Padding" Value="16,8" />
+            <Setter Property="Margin" Value="32" />
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="{StaticResource Space.3}">
+        <controls:PageHeader Title="{x:Static res:Strings.Discover_Title}" Subtitle="{x:Static res:Strings.Discover_Subtitle}">
+            <CheckBox Content="{x:Static res:Strings.Discover_AutoPlay}"
+                      ToolTip.Tip="{x:Static res:Strings.Discover_AutoPlayHint}"
+                      VerticalAlignment="Center"
+                      IsVisible="{Binding HasCards}"
+                      IsChecked="{Binding AutoPlay}" />
+        </controls:PageHeader>
+
+        <!-- A stack around an artist or song instead of the whole library -->
+        <WrapPanel Grid.Row="1" Margin="22,0" ItemSpacing="{StaticResource Space.2}" LineSpacing="{StaticResource Space.2}" IsEnabled="{Binding !IsLoading}">
+            <TextBox Classes="search" Width="260" MaxLength="100" Text="{Binding StartText}" PlaceholderText="{x:Static res:Strings.Discover_StartWith}"
+                     ToolTip.Tip="{x:Static res:Strings.Discover_StartWithHint}" AutomationProperties.Name="{x:Static res:Strings.Discover_StartWith}">
+                <TextBox.KeyBindings>
+                    <KeyBinding Gesture="Enter" Command="{Binding StartFromCommand}" />
+                </TextBox.KeyBindings>
+            </TextBox>
+            <!-- stay together when the row wraps -->
+            <StackPanel Orientation="Horizontal" Spacing="{StaticResource Space.1}">
+                <TextBox Classes="search" Width="72" MaxLength="4" Text="{Binding FromYear}" PlaceholderText="{x:Static res:Strings.Discover_FromYear}"
+                         ToolTip.Tip="{x:Static res:Strings.Discover_YearHint}" AutomationProperties.Name="{x:Static res:Strings.Discover_FromYearName}">
+                    <TextBox.KeyBindings>
+                        <KeyBinding Gesture="Enter" Command="{Binding StartFromCommand}" />
+                    </TextBox.KeyBindings>
+                </TextBox>
+                <TextBlock Classes="body" Text="–" VerticalAlignment="Center" Foreground="{DynamicResource Brush.Text2}" />
+                <TextBox Classes="search" Width="72" MaxLength="4" Text="{Binding ToYear}" PlaceholderText="{x:Static res:Strings.Discover_ToYear}"
+                         ToolTip.Tip="{x:Static res:Strings.Discover_YearHint}" AutomationProperties.Name="{x:Static res:Strings.Discover_ToYearName}">
+                    <TextBox.KeyBindings>
+                        <KeyBinding Gesture="Enter" Command="{Binding StartFromCommand}" />
+                    </TextBox.KeyBindings>
+                </TextBox>
+            </StackPanel>
+            <Button Classes="secondary" Content="{Binding GenreText}" ToolTip.Tip="{x:Static res:Strings.Discover_GenreHint}"
+                    AutomationProperties.Name="{x:Static res:Strings.Discover_Genre}">
+                <Button.Flyout>
+                    <MenuFlyout Placement="BottomEdgeAlignedLeft" FlyoutPresenterClasses="choice-menu" ItemsSource="{Binding GenreChoices}" />
+                </Button.Flyout>
+            </Button>
+            <Button Classes="primary" Content="{x:Static res:Strings.Discover_StartFrom}" ToolTip.Tip="{x:Static res:Strings.Discover_StartWithHint}"
+                    Command="{Binding StartFromCommand}" />
+            <TextBlock Classes="body-strong" Text="{Binding StartName}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" IsVisible="{Binding HasStart}" />
+            <Button Classes="text" Content="{x:Static res:Strings.Discover_ClearStart}" ToolTip.Tip="{x:Static res:Strings.Discover_ClearStartHint}"
+                    Command="{Binding ClearStartCommand}" IsVisible="{Binding HasStart}" />
+        </WrapPanel>
+
+        <TextBlock Grid.Row="2" Classes="support" Text="{Binding Notice}" Foreground="{DynamicResource Brush.Error}" Margin="22,0" TextWrapping="Wrap"
+                   IsVisible="{Binding Notice, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+        <ScrollViewer Grid.Row="3" HorizontalScrollBarVisibility="Disabled">
+            <controls:AdaptiveColumns Spacing="{StaticResource Space.3}" BreakWidth="820">
+                <controls:Island>
+                    <Panel MinHeight="560">
+                        <!-- Before the first stack -->
+                        <StackPanel Spacing="{StaticResource Space.4}" MaxWidth="400" VerticalAlignment="Center" IsVisible="{Binding IsIntro}">
+                            <controls:Glyph Data="{StaticResource Icon.Discover}" Width="56" Height="56" Foreground="{DynamicResource Brush.Accent}" HorizontalAlignment="Center" />
+                            <TextBlock Classes="title" Text="{x:Static res:Strings.Discover_IntroTitle}" TextWrapping="Wrap" TextAlignment="Center" />
+                            <TextBlock Classes="body" Text="{x:Static res:Strings.Discover_IntroText}" TextWrapping="Wrap" TextAlignment="Center" />
+                            <TextBlock Classes="support" Text="{x:Static res:Strings.Discover_IntroPrivacy}" Foreground="{DynamicResource Brush.Text2}" TextWrapping="Wrap" TextAlignment="Center" />
+                            <Button Classes="primary xl" Content="{x:Static res:Strings.Discover_Start}" HorizontalAlignment="Center" Command="{Binding StartCommand}" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="{StaticResource Space.4}" VerticalAlignment="Center" HorizontalAlignment="Center" IsVisible="{Binding IsLoading}">
+                            <controls:VinylSpinner Width="72" Height="72" HorizontalAlignment="Center" />
+                            <TextBlock Classes="body" Text="{Binding LoadingText}" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="340" />
+                            <ProgressBar Theme="{StaticResource SlimProgressBar}" Minimum="0" Maximum="1" Value="{Binding LoadingProgress}" Width="240"
+                                         Foreground="{DynamicResource Brush.Accent}" Background="{DynamicResource Brush.Surface3}" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="{StaticResource Space.4}" MaxWidth="400" VerticalAlignment="Center" IsVisible="{Binding IsFinished}">
+                            <TextBlock Classes="title" Text="{x:Static res:Strings.Discover_FinishedTitle}" TextAlignment="Center" />
+                            <TextBlock Classes="body" Text="{Binding FinishedText}" TextWrapping="Wrap" TextAlignment="Center" />
+                            <Button Classes="primary xl" Content="{x:Static res:Strings.Discover_NewStack}" HorizontalAlignment="Center" Command="{Binding StartCommand}" />
+                            <Button Classes="text" Content="{x:Static res:Strings.Discover_Undo}" HorizontalAlignment="Center" Command="{Binding UndoCommand}" />
+                        </StackPanel>
+
+                        <TextBlock Classes="body" Text="{x:Static res:Strings.Discover_Empty}" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="400"
+                                   VerticalAlignment="Center" HorizontalAlignment="Center" IsVisible="{Binding IsEmpty}" />
+
+                        <!-- The stack -->
+                        <StackPanel Spacing="{StaticResource Space.3}" HorizontalAlignment="Center" IsVisible="{Binding HasCards}">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="{StaticResource Space.2}" Width="290">
+                                <TextBlock Classes="label" Text="{Binding Card.Zone, FallbackValue=''}" Foreground="{DynamicResource Brush.Accent}" />
+                                <TextBlock Grid.Column="1" Classes="support tabular" Text="{Binding PositionText}" Foreground="{DynamicResource Brush.Text2}" />
+                                <ProgressBar Grid.Row="1" Grid.ColumnSpan="2" Theme="{StaticResource SlimProgressBar}" Minimum="0" Maximum="1" Value="{Binding PositionProgress}"
+                                             Foreground="{DynamicResource Brush.Accent}" Background="{DynamicResource Brush.Surface3}" />
+                            </Grid>
+
+                            <Panel Name="Stack" HorizontalAlignment="Center" Margin="0,0,0,16">
+                                <ContentControl Name="Below" Content="{Binding NextCard}" IsHitTestVisible="False" Opacity="0.6" RenderTransform="translateY(26px) scale(0.94)" />
+                                <Panel Name="Top" Background="Transparent" Cursor="Hand">
+                                    <ContentControl Content="{Binding Card}" />
+                                    <!-- On the cover; a tap on the card does the same -->
+                                    <Panel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,217,24,0">
+                                        <Button Classes="icon on-cover" controls:ButtonAssist.Icon="{StaticResource Icon.Play}" Command="{Binding TogglePreviewCommand}"
+                                                ToolTip.Tip="{x:Static res:Strings.Discover_ListenHint}" AutomationProperties.Name="{x:Static res:Strings.Discover_Listen}">
+                                            <Button.IsVisible>
+                                                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                                    <Binding Path="!IsPreviewLoading" />
+                                                    <Binding Path="!IsPreviewPlaying" />
+                                                </MultiBinding>
+                                            </Button.IsVisible>
+                                        </Button>
+                                        <Button Classes="icon on-cover" controls:ButtonAssist.Icon="{StaticResource Icon.Pause}" Command="{Binding TogglePreviewCommand}"
+                                                ToolTip.Tip="{x:Static res:Strings.Discover_PauseHint}" AutomationProperties.Name="{x:Static res:Strings.Player_Pause}"
+                                                IsVisible="{Binding IsPreviewPlaying}" />
+                                        <controls:VinylSpinner Width="36" Height="36" IsHitTestVisible="False" IsVisible="{Binding IsPreviewLoading}" />
+                                    </Panel>
+                                    <Border Name="WantMark" Classes="swipe-mark" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                        <TextBlock Classes="body-strong" Text="{x:Static res:Strings.Discover_Want}" />
+                                    </Border>
+                                    <Border Name="NeverMark" Classes="swipe-mark" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                        <TextBlock Classes="body-strong" Text="{x:Static res:Strings.Discover_Never}" />
+                                    </Border>
+                                    <Border Name="LaterMark" Classes="swipe-mark" HorizontalAlignment="Center" VerticalAlignment="Top">
+                                        <TextBlock Classes="body-strong" Text="{x:Static res:Strings.Discover_Later}" />
+                                    </Border>
+                                </Panel>
+                            </Panel>
+
+                            <StackPanel Orientation="Horizontal" Spacing="{StaticResource Space.2}" HorizontalAlignment="Center">
+                                <Button Classes="secondary" Content="{x:Static res:Strings.Discover_Never}" ToolTip.Tip="{x:Static res:Strings.Discover_NeverHint}"
+                                        Command="{Binding NeverCommand}" />
+                                <Button Classes="secondary" Content="{x:Static res:Strings.Discover_Later}" ToolTip.Tip="{x:Static res:Strings.Discover_LaterHint}"
+                                        Command="{Binding LaterCommand}" />
+                                <Button Classes="primary" Content="{x:Static res:Strings.Discover_Want}" ToolTip.Tip="{x:Static res:Strings.Discover_WantHint}"
+                                        controls:ButtonAssist.Icon="{StaticResource Icon.Download}" Command="{Binding WantCommand}" />
+                            </StackPanel>
+
+                            <!-- wraps on a phone -->
+                            <WrapPanel HorizontalAlignment="Center" ItemsAlignment="Center">
+                                <Button Classes="text" Content="{x:Static res:Strings.Discover_Undo}" ToolTip.Tip="{x:Static res:Strings.Discover_UndoHint}" Command="{Binding UndoCommand}" />
+                                <Button Classes="text" Content="{x:Static res:Strings.Discover_BlockArtist}" ToolTip.Tip="{x:Static res:Strings.Discover_BlockArtistHint}"
+                                        Command="{Binding BlockArtistCommand}" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Panel>
+                </controls:Island>
+
+                <!-- What became of the decisions -->
+                <controls:Island>
+                    <StackPanel Spacing="{StaticResource Space.3}">
+                        <StackPanel Orientation="Horizontal" Spacing="{StaticResource Space.2}">
+                            <RadioButton Theme="{StaticResource FilterChip}" GroupName="DiscoverList" Content="{x:Static res:Strings.Discover_Queue}"
+                                         IsChecked="{Binding List, Converter={x:Static converters:EqualsConverter.INSTANCE}, ConverterParameter={x:Static vm:DiscoverList.Queue}}" />
+                            <RadioButton Theme="{StaticResource FilterChip}" GroupName="DiscoverList" Content="{x:Static res:Strings.Discover_Dismissed}"
+                                         IsChecked="{Binding List, Converter={x:Static converters:EqualsConverter.INSTANCE}, ConverterParameter={x:Static vm:DiscoverList.Dismissed}}" />
+                        </StackPanel>
+
+                        <StackPanel Spacing="{StaticResource Space.3}"
+                                    IsVisible="{Binding List, Converter={x:Static converters:EqualsConverter.INSTANCE}, ConverterParameter={x:Static vm:DiscoverList.Queue}, Mode=OneWay}">
+                            <Button Classes="tonal" HorizontalAlignment="Left" Content="{Binding Downloads.RetryFailedText}" controls:ButtonAssist.Icon="{StaticResource Icon.Refresh}"
+                                    Command="{Binding Downloads.RetryFailedCommand}" IsVisible="{Binding Downloads.HasFailed}" />
+                            <TextBlock Classes="body" Text="{x:Static res:Strings.Discover_QueueEmpty}" Foreground="{DynamicResource Brush.Text2}" TextWrapping="Wrap"
+                                       IsVisible="{Binding !Downloads.Items.Count}" />
+                            <ScrollViewer MaxHeight="560" HorizontalScrollBarVisibility="Disabled">
+                                <ItemsControl ItemsSource="{Binding Downloads.Items}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:DiscoverItemViewModel">
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource Space.2}" Margin="0,8">
+                                                <StackPanel Spacing="2" VerticalAlignment="Center">
+                                                    <TextBlock Classes="body-strong" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Classes="support" Text="{Binding Artist}" Foreground="{DynamicResource Brush.Text2}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Classes="support" Text="{Binding StateText}" Foreground="{DynamicResource Brush.Text3}" IsVisible="{Binding ShowsState}" />
+                                                    <TextBlock Classes="support" Text="{Binding Suggestion}" TextWrapping="Wrap" IsVisible="{Binding IsUnsure}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{StaticResource Space.1}" VerticalAlignment="Center">
+                                                    <controls:StatusChip Status="{Binding Row.Status, FallbackValue=Pending}" Progress="{Binding Row.Progress, FallbackValue=0}" IsVisible="{Binding !ShowsState}" />
+                                                    <Button Classes="tonal" Content="{x:Static res:Strings.Discover_Accept}" ToolTip.Tip="{x:Static res:Strings.Discover_AcceptHint}"
+                                                            Command="{Binding AcceptCommand}" IsVisible="{Binding IsUnsure}" />
+                                                    <Button Classes="icon" controls:ButtonAssist.Icon="{StaticResource Icon.Refresh}" ToolTip.Tip="{x:Static res:Strings.Discover_Retry}"
+                                                            AutomationProperties.Name="{x:Static res:Strings.Discover_Retry}" Command="{Binding RetryCommand}" IsVisible="{Binding CanRetry}" />
+                                                    <Button Classes="icon" controls:ButtonAssist.Icon="{StaticResource Icon.Close}" ToolTip.Tip="{x:Static res:Strings.Discover_Remove}"
+                                                            AutomationProperties.Name="{x:Static res:Strings.Discover_Remove}" Command="{Binding RemoveCommand}" IsVisible="{Binding CanRemove}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </StackPanel>
+
+                        <Panel IsVisible="{Binding List, Converter={x:Static converters:EqualsConverter.INSTANCE}, ConverterParameter={x:Static vm:DiscoverList.Dismissed}, Mode=OneWay}">
+                            <TextBlock Classes="body" Text="{x:Static res:Strings.Discover_DismissedEmpty}" Foreground="{DynamicResource Brush.Text2}" TextWrapping="Wrap"
+                                       IsVisible="{Binding !Dismissed.Count}" />
+                            <ScrollViewer MaxHeight="560" HorizontalScrollBarVisibility="Disabled">
+                                <ItemsControl ItemsSource="{Binding Dismissed}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <VirtualizingStackPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:DiscoverDismissedViewModel">
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource Space.2}" Margin="0,8">
+                                                <StackPanel Spacing="2" VerticalAlignment="Center">
+                                                    <TextBlock Classes="body-strong" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Classes="support" Text="{Binding Subtitle}" Foreground="{DynamicResource Brush.Text2}" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                                <Button Grid.Column="1" Classes="text" Content="{x:Static res:Strings.Discover_Restore}" ToolTip.Tip="{x:Static res:Strings.Discover_RestoreHint}"
+                                                        Command="{Binding RestoreCommand}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Panel>
+                    </StackPanel>
+                </controls:Island>
+            </controls:AdaptiveColumns>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

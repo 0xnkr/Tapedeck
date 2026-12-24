@@ -19,6 +19,7 @@ namespace Tapedeck.Core.Settings;
 /// <param name="LyricsAuto">Ask LRCLIB in the background for the lyrics of downloaded tracks; <c>null</c> means on.</param>
 /// <param name="TargetSystem">Google or Apple as <see cref="TargetSystemCode"/>; <c>null</c> follows the system Tapedeck runs on.</param>
 /// <param name="AppleExportDir">Absolute folder of the <c>.m4a</c> copies; <c>null</c> uses <c>Music/Tapedeck (Apple)</c>.</param>
+/// <param name="DiscoverAutoPlay">Play an excerpt of every recommended song on its own; <c>null</c> means on.</param>
 public sealed record AppSettings(
     string? Language = null,
     string? Accent = null,
@@ -31,7 +32,8 @@ public sealed record AppSettings(
     string? TargetPlayer = null,
     bool? LyricsAuto = null,
     string? TargetSystem = null,
-    string? AppleExportDir = null)
+    string? AppleExportDir = null,
+    bool? DiscoverAutoPlay = null)
 {
     /// <summary>
     /// Clearly faster than one at a time, and still below what makes YouTube refuse. A phone takes two: each download

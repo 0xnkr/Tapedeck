@@ -14,6 +14,9 @@ public sealed class LastFmException(int code, string message) : Exception($"Last
     public const int TEMPORARILY_UNAVAILABLE = 16;
     public const int RATE_LIMIT = 29;
 
+    /// <summary>The key works, but Last.fm answers this method only for accounts with a paid Pro subscription.</summary>
+    public const int PRO_REQUIRED = 33;
+
     public int Code { get; } = code;
 }
 

@@ -35,6 +35,16 @@ public static class SelfCheckCommand
             Report(log, $"{tools.JsRuntimeName} {versions.JsRuntime ?? "missing"}");
             if (versions.YtDlp is null || versions.FFmpeg is null || versions.JsRuntime is null)
                 throw new InvalidOperationException("A tool does not start.");
+            // the CI's Mac has Rosetta 2, so an Intel build starts there and fails on a user's Mac without it
+            if (MacFFmpeg.IsAppleSilicon)
+            {
+                foreach (var tool in new[] { tools.YtDlpPath, tools.FFmpegPath, tools.DenoPath })
+                {
+                    if (!tool.StartsWith(paths.ToolsDir, StringComparison.Ordinal) || !MacFFmpeg.IsArm64(tool))
+                        throw new InvalidOperationException($"{tool} is not a native build in the tools folder.");
+                }
+                Report(log, "All tools are native to Apple silicon");
+            }
 
             if (!OpenAlPlayerService.CanLoadOpenAl())
                 throw new InvalidOperationException("OpenAL Soft does not load.");

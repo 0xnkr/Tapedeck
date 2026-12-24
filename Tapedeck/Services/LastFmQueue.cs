@@ -22,6 +22,9 @@ public sealed partial class LastFmQueue(
 {
     private bool checkAgain;
 
+    // failed in this run of the app: every change of the library would only fail again
+    private bool paused;
+
     /// <summary>Tracks got genres from Last.fm; their tags are outdated now.</summary>
     public event Action<IReadOnlyList<long>>? Tagged;
 
@@ -31,10 +34,34 @@ public sealed partial class LastFmQueue(
     [ObservableProperty]
     public partial bool IsRunning { get; private set; }
 
+    /// <summary>Last.fm answers only for accounts with a paid subscription, and the key's has none.</summary>
+    [ObservableProperty]
+    public partial bool IsProRequired { get; private set; }
+
     public bool HasKey => !string.IsNullOrWhiteSpace(store.Load().LastFmApiKey);
 
-    /// <summary>Starts asking for all tracks without genres, unless a run is going already or there is no key.</summary>
+    /// <summary>Starts asking for all tracks without genres, unless a run is going already, there is no key or the last run failed.</summary>
     public void EnqueueMissing()
+    {
+        if (!this.paused)
+            this.Enqueue();
+    }
+
+    /// <summary>Asks now, also after a failure.</summary>
+    public void EnqueueNow()
+    {
+        this.Resume();
+        this.Enqueue();
+    }
+
+    /// <summary>Forgets an earlier failure, e.g. because the key changed.</summary>
+    public void Resume()
+    {
+        this.paused = false;
+        this.IsProRequired = false;
+    }
+
+    private void Enqueue()
     {
         if (this.IsRunning)
         {
@@ -66,19 +93,31 @@ public sealed partial class LastFmQueue(
 
                 if (summary.Tagged.Count > 0)
                     this.Tagged?.Invoke(summary.Tagged);
+                // the settings tell it; no notice at every start for something that will not change by itself
+                if (summary.ProRequired)
+                {
+                    this.paused = this.IsProRequired = true;
+                    break;
+                }
                 if (summary.InvalidKey)
                 {
+                    this.paused = true;
                     this.Failed?.Invoke(Strings.Notice_LastFmInvalidKey);
                     break;
                 }
                 if (summary.Failed > 0)
+                {
+                    this.paused = true;
                     this.Failed?.Invoke(string.Format(Strings.Notice_LastFmSomeFailed, summary.Failed));
+                    break;
+                }
             }
             while (this.checkAgain);
         }
         catch (Exception ex)
         {
             log.LogWarning(ex, "Last.fm genres stopped");
+            this.paused = true;
             this.Failed?.Invoke(string.Format(Strings.Notice_LastFmFailed, ex.Message));
         }
         finally

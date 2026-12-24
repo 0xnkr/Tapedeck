@@ -57,6 +57,8 @@ public static partial class SpotifyYtMatcher
     public const double UNSURE_TITLE_SCORE = 0.75;
     public const int MAX_SUGGESTIONS = 3;
 
+    private const string CREDIT_SEPARATOR = " · ";
+
     // words in brackets or dash suffixes that do not make another version
     private static readonly HashSet<string> HARMLESS_WORDS =
     [
@@ -134,15 +136,24 @@ public static partial class SpotifyYtMatcher
             .SelectMany(n => new[] { n, MainArtist(n) })
             .Concat(video.Artists ?? [])
             .ToList();
-        var description = MbNormalizer.Normalize(video.Description);
+        var credits = Credits(video);
         var artistScore = accepted.Max(a => Math.Max(
             names.Select(n => MbNormalizer.Similarity(a, n)).DefaultIfEmpty(0).Max(),
-            // a Topic upload lists every artist: "Song · Coolio · L.V."
-            video.IsTopic && MbNormalizer.ContainsWords(description, MbNormalizer.Normalize(a)) ? 1 : 0));
+            credits.Any(c => MbNormalizer.ContainsWords(c, MbNormalizer.Normalize(a))) ? 1 : 0));
 
         bool? fits = song.EstimatedDurationMs is { } expected && video.DurationS is { } seconds ? DurationFits(seconds, expected) : null;
         return new SpotifyCandidate(video, titleScore, artistScore, fits, OtherVersion(song, video, title, songGuests));
     }
+
+    /// <summary>
+    /// The artists a Topic upload lists after the title: "Song · Coolio · L.V.". Only that line, because further down
+    /// come the composers, and a cover names the original artist there. The plain search puts all in one line, so it is
+    /// cut at the "℗" before them as well.
+    /// </summary>
+    private static List<string> Credits(YtSearchResult video) =>
+        !video.IsTopic ? []
+        : (video.Description ?? string.Empty).Split('℗')[0].Split('\n').FirstOrDefault(l => l.Contains(CREDIT_SEPARATOR, StringComparison.Ordinal))?
+            .Split(CREDIT_SEPARATOR).Skip(1).Select(MbNormalizer.Normalize).ToList() ?? [];
 
     /// <summary>Extra words in the video's brackets ("Collins String Version") or guests the song does not have.</summary>
     private static string? OtherVersion(SpotifySong song, YtSearchResult video, string title, IReadOnlyList<string> songGuests)

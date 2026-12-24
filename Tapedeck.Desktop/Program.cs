@@ -40,6 +40,11 @@ abstract class Program
             RunCommand(logging => AudioReportCommand.RunAsync(audioCount, logging), log);
             return;
         }
+        if (options.DiscoverReport is { } discoverFolder)
+        {
+            RunCommand(logging => DiscoverReportCommand.RunAsync(discoverFolder, logging), log);
+            return;
+        }
         if (options.SpotifyMatch is { } matchHistory)
         {
             RunCommand(logging => SpotifyMatchCommand.RunAsync(matchHistory, options.SpotifyMatchCount ?? SpotifyMatchCommand.DEFAULT_COUNT, logging), log);

@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Tapedeck.Core.Discovery;
 using Tapedeck.ViewModels;
 
 namespace Tapedeck.Views;
@@ -17,6 +18,7 @@ public partial class MainWindow : Window
         // Tunnel so the mouse back button works wherever the pointer is
         this.AddHandler(PointerPressedEvent, this.OnPointerPressed, RoutingStrategies.Tunnel);
         this.AddHandler(KeyDownEvent, this.OnKeyDown, RoutingStrategies.Bubble);
+        this.AddHandler(KeyDownEvent, this.OnDiscoverKeyDown, RoutingStrategies.Tunnel);
     }
 
     /// <summary>
@@ -42,6 +44,44 @@ public partial class MainWindow : Window
             return;
         main.TogglePlayback();
         e.Handled = true;
+    }
+
+    /// <summary>
+    /// Discover: the arrows swipe the top card, Ctrl+Z brings the last one back, space pauses. Before the controls see the key,
+    /// or an arrow would switch the page in the navigation, which has the focus after a click, and space would press
+    /// the last button again.
+    /// </summary>
+    private void OnDiscoverKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (!e.Handled && e.Source is not (TextBox or Slider)
+            && this.DataContext is MainViewModel { Navigation.Current: DiscoverViewModel discover, Dialogs.Current: null })
+            e.Handled = SwipeByKey(discover, e);
+    }
+
+    private static bool SwipeByKey(DiscoverViewModel discover, KeyEventArgs e)
+    {
+        if (e is { Key: Key.Z, KeyModifiers: KeyModifiers.Control or KeyModifiers.Meta })
+        {
+            if (discover.UndoCommand.CanExecute(null))
+                discover.UndoCommand.Execute(null);
+            return true;
+        }
+        if (e is { Key: Key.Space, KeyModifiers: KeyModifiers.None } && discover.HasCards)
+        {
+            discover.TogglePreviewCommand.Execute(null);
+            return true;
+        }
+        DiscoverVerdict? verdict = e.KeyModifiers != KeyModifiers.None ? null : e.Key switch
+        {
+            Key.Right => DiscoverVerdict.Wanted,
+            Key.Left => DiscoverVerdict.Never,
+            Key.Down => DiscoverVerdict.Later,
+            _ => null,
+        };
+        if (verdict is not { } said || !discover.HasCards)
+            return false;
+        discover.RequestSwipe(said);
+        return true;
     }
 
     private void OnPointerPressed(object? sender, PointerPressedEventArgs e)

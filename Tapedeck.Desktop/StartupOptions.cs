@@ -11,10 +11,11 @@ namespace Tapedeck;
 /// <c>--spotify-report &lt;folder|zip&gt;</c> writes a report of a Spotify streaming history and exits,
 /// <c>--spotify-match &lt;folder|zip&gt; [count]</c> searches its most played songs on YouTube and reports the matches,
 /// <c>--audio-report [count]</c> measures the sound of the library and reports the closest songs by sound,
+/// <c>--discover-report &lt;folder&gt;</c> recommends songs the library does not have yet, with the help of ListenBrainz,
 /// <c>--self-check</c> checks the tools, OpenAL and the Apple export in a temporary folder (for CI on macOS).
 /// </summary>
 public sealed record StartupOptions(CultureInfo? Language, Color? Accent, string? SpotifyReport = null,
-    string? SpotifyMatch = null, int? SpotifyMatchCount = null, int? AudioReport = null, bool SelfCheck = false)
+    string? SpotifyMatch = null, int? SpotifyMatchCount = null, int? AudioReport = null, bool SelfCheck = false, string? DiscoverReport = null)
 {
     public static StartupOptions Parse(string[] args)
     {
@@ -25,6 +26,7 @@ public sealed record StartupOptions(CultureInfo? Language, Color? Accent, string
         int? spotifyMatchCount = null;
         int? audioReport = null;
         var selfCheck = false;
+        string? discoverReport = null;
 
         for (var i = 0; i < args.Length; i++)
         {
@@ -49,6 +51,9 @@ public sealed record StartupOptions(CultureInfo? Language, Color? Accent, string
                 case "--spotify-report":
                     spotifyReport = args[++i];
                     break;
+                case "--discover-report":
+                    discoverReport = args[++i];
+                    break;
                 case "--spotify-match":
                     spotifyMatch = args[++i];
                     if (i + 1 < args.Length && int.TryParse(args[i + 1], NumberStyles.None, CultureInfo.InvariantCulture, out var count))
@@ -60,7 +65,7 @@ public sealed record StartupOptions(CultureInfo? Language, Color? Accent, string
             }
         }
 
-        return new StartupOptions(language, accent, spotifyReport, spotifyMatch, spotifyMatchCount, audioReport, selfCheck);
+        return new StartupOptions(language, accent, spotifyReport, spotifyMatch, spotifyMatchCount, audioReport, selfCheck, discoverReport);
     }
 
     /// <summary>The count after <c>--audio-report</c>, or the default when none follows.</summary>

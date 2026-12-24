@@ -18,7 +18,12 @@ public sealed class ToolSetup(IToolHost tools, ActivityService activity)
                 return;
             // the phone only unpacks what ships with the app, the desktop downloads it
             using (activity.Begin(OperatingSystem.IsAndroid() ? Strings.Activity_PreparingTools : Strings.Activity_InstallingTools))
-                await (this.ready ??= tools.SetupAsync());
+            {
+                // one setup for all that ask meanwhile; a finished one is over, a tool may have gone since
+                if (this.ready is null or { IsCompleted: true })
+                    this.ready = tools.SetupAsync();
+                await this.ready;
+            }
         }
         catch
         {

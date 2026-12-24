@@ -87,7 +87,7 @@
             </controls:Island>
 
             <!-- Navigation bar, the rail's items side by side -->
-            <UniformGrid Grid.Row="2" Columns="3" Margin="0,8,0,8">
+            <UniformGrid Grid.Row="2" Columns="4" Margin="0,8,0,8">
                 <RadioButton Theme="{StaticResource NavigationRailItem}"
                              GroupName="Navigation"
                              HorizontalAlignment="Center"
@@ -104,6 +104,14 @@
                              IsChecked="{Binding CurrentPage, Mode=OneWay, Converter={x:Static converters:EqualsConverter.INSTANCE}, ConverterParameter={x:Static vm:AppPage.Playlists}}"
                              Command="{Binding ShowPageCommand}"
                              CommandParameter="{x:Static vm:AppPage.Playlists}" />
+                <RadioButton Theme="{StaticResource NavigationRailItem}"
+                             GroupName="Navigation"
+                             HorizontalAlignment="Center"
+                             Content="{x:Static res:Strings.Nav_Discover}"
+                             controls:ButtonAssist.Icon="{StaticResource Icon.Discover}"
+                             IsChecked="{Binding CurrentPage, Mode=OneWay, Converter={x:Static converters:EqualsConverter.INSTANCE}, ConverterParameter={x:Static vm:AppPage.Discover}}"
+                             Command="{Binding ShowPageCommand}"
+                             CommandParameter="{x:Static vm:AppPage.Discover}" />
                 <RadioButton Theme="{StaticResource NavigationRailItem}"
                              GroupName="Navigation"
                              HorizontalAlignment="Center"

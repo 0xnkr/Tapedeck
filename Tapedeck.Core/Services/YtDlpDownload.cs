@@ -23,6 +23,8 @@ public static class YtDlpDownload
     /// </summary>
     public const string OPUS_AUDIO = "bestaudio[acodec=opus]";
 
+    private const string REFUSED = "HTTP Error 403";
+
     // errors that a JS runtime does not change, so the slow second try is skipped
     private static readonly string[] FINAL_ERRORS = ["Video unavailable", "Private video", "This video has been removed"];
 
@@ -76,18 +78,19 @@ public static class YtDlpDownload
     /// Downloads and converts the audio. Where the host's JS runtime is slow, first without it; only when that fails
     /// (no Opus format, or YouTube insists on the challenge) again with it.
     /// </summary>
+    /// <param name="format">yt-dlp format selection; <c>null</c> takes the best audio.</param>
     /// <returns>The converted file.</returns>
     /// <exception cref="InvalidOperationException">yt-dlp failed or left no file; the message has its errors.</exception>
     public static async Task<string> RunAsync(IToolHost tools, string url, string outputTemplate, string audioFormat,
-        IProgress<double>? progress, CancellationToken ct, ILogger? log = null)
+        IProgress<double>? progress, CancellationToken ct, ILogger? log = null, string? format = null)
     {
         if (!tools.PrefersWithoutJsRuntime)
-            return await RunOnceAsync(tools.YtDlp(), tools, url, outputTemplate, audioFormat, ANY_AUDIO, progress, ct);
+            return await RunOnceAsync(tools.YtDlp(), tools, url, outputTemplate, audioFormat, format ?? ANY_AUDIO, progress, ct);
 
         var watch = Stopwatch.StartNew();
         try
         {
-            return await RunOnceAsync(tools.YtDlp(withJsRuntime: false), tools, url, outputTemplate, audioFormat, OPUS_AUDIO,
+            return await RunOnceAsync(tools.YtDlp(withJsRuntime: false), tools, url, outputTemplate, audioFormat, format ?? OPUS_AUDIO,
                 progress, ct);
         }
         catch (InvalidOperationException ex) when (IsWorthRetrying(ex.Message))
@@ -95,9 +98,16 @@ public static class YtDlpDownload
             log?.LogWarning("Download of {Url} without a JS runtime failed after {Seconds:0.0} s, trying with it: {Error}",
                 url, watch.Elapsed.TotalSeconds, ex.Message);
             progress?.Report(0);
-            return await RunOnceAsync(tools.YtDlp(), tools, url, outputTemplate, audioFormat, ANY_AUDIO, progress, ct);
+            return await RunOnceAsync(tools.YtDlp(), tools, url, outputTemplate, audioFormat, format ?? ANY_AUDIO, progress, ct);
         }
     }
+
+    /// <summary>
+    /// YouTube refused the file (403), which happens at random and says nothing about the video. Not the bot check or
+    /// a rate limit: those ask to stop.
+    /// </summary>
+    public static bool IsRandomRefusal(string error) =>
+        error.Contains(REFUSED, StringComparison.Ordinal) && !MetadataService.IsThrottled(error);
 
     /// <summary>Whether a try with the JS runtime may succeed where the one without it failed.</summary>
     public static bool IsWorthRetrying(string error) =>

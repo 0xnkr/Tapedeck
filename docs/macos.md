@@ -34,8 +34,17 @@ xattr -dr com.apple.quarantine /Applications/Tapedeck.app
 
 ## Tools
 
-Like on Windows, Tapedeck downloads yt-dlp, FFmpeg and Deno on first use. The FFmpeg build for macOS is an Intel
-build; on Apple silicon it runs through Rosetta 2, which macOS offers to install the first time it is needed.
+Like on Windows, Tapedeck downloads yt-dlp, FFmpeg and Deno on first use, all of them native to Apple silicon and Intel.
+If one is missing or does not start, **Settings → Tools → Install missing tools** downloads it again. There is nothing to
+install by hand; an FFmpeg from Homebrew or MacPorts is used while Tapedeck's own is missing.
+
+Up to 1.6.0-beta.2 Tapedeck downloaded an Intel build of FFmpeg on every Mac. Without Rosetta 2 it does not start on Apple
+silicon, and the settings show FFmpeg as not installed. Newer versions replace it; for the old ones, install Rosetta in
+the Terminal and restart Tapedeck:
+
+```bash
+softwareupdate --install-rosetta --agree-to-license
+```
 
 ## Apple Music
 
@@ -45,6 +54,6 @@ On a Mac the target system is **Apple** by default: next to the Opus library Tap
 ## Testing without a Mac
 
 Nobody on the team has a Mac. The [CI workflow](../.github/workflows/ci.yml) builds, tests and bundles the app on a
-macOS runner and runs `Tapedeck --self-check`: it downloads the tools, loads OpenAL, measures the loudness of a test
+macOS runner and runs `Tapedeck --self-check`: it downloads the tools, checks that they are native, loads OpenAL, measures the loudness of a test
 tone and writes and reads back a tagged `.m4a`. It also tries to take a screenshot of the window, uploaded as an
 artifact. The window itself (title bar, menus, playback) still needs a check on a real Mac.
